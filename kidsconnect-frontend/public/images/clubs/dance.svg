@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 240" width="340" height="240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7B2850"/>
+      <stop offset="100%" stop-color="#C45B84"/>
+    </linearGradient>
+  </defs>
+  <rect width="340" height="240" fill="url(#g)"/>
+  <circle cx="30" cy="30" r="70" fill="#FFF" fill-opacity="0.06"/>
+  <circle cx="310" cy="220" r="85" fill="#FFF" fill-opacity="0.06"/>
+  <circle cx="170" cy="64" r="14" fill="#FFF"/><path d="M170 80l-34-14M170 80l36-18M170 80v34l-32 22h64l-32-22" fill="#F2D8A7" stroke="#FFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 136l-16 42M182 136l18 42" stroke="#FFF" stroke-width="8" stroke-linecap="round"/>
+  <text x="170" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.92">ХОРЕОГРАФИЯ</text>
+</svg>

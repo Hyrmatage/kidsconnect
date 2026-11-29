@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 240" width="340" height="240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5A2A52"/>
+      <stop offset="100%" stop-color="#9A4C7C"/>
+    </linearGradient>
+  </defs>
+  <rect width="340" height="240" fill="url(#g)"/>
+  <circle cx="30" cy="30" r="70" fill="#FFF" fill-opacity="0.06"/>
+  <circle cx="310" cy="220" r="85" fill="#FFF" fill-opacity="0.06"/>
+  <path d="M106 76h64v44c0 24-14 40-32 40s-32-16-32-40V76z" fill="#FFF"/><circle cx="126" cy="104" r="5" fill="#5A2A52"/><circle cx="150" cy="104" r="5" fill="#5A2A52"/><path d="M124 128q14 14 28 0" stroke="#5A2A52" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M170 92h64v44c0 24-14 40-32 40s-32-16-32-40V92z" fill="#F2D8A7"/><circle cx="190" cy="120" r="5" fill="#5A2A52"/><circle cx="214" cy="120" r="5" fill="#5A2A52"/><path d="M188 150q14-12 28 0" stroke="#5A2A52" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="170" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.92">ТЕАТР И КИНО</text>
+</svg>

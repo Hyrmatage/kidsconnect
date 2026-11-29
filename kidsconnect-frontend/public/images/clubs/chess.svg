@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 240" width="340" height="240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2F3E46"/>
+      <stop offset="100%" stop-color="#52796F"/>
+    </linearGradient>
+  </defs>
+  <rect width="340" height="240" fill="url(#g)"/>
+  <circle cx="30" cy="30" r="70" fill="#FFF" fill-opacity="0.06"/>
+  <circle cx="310" cy="220" r="85" fill="#FFF" fill-opacity="0.06"/>
+  <rect x="108" y="164" width="124" height="16" rx="6" fill="#F2D8A7"/><path d="M126 164l12-78h-12V64h22v14h16V64h12v14h16V64h22v22h-12l12 78z" fill="#FFF"/>
+  <text x="170" y="222" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#FFFFFF" fill-opacity="0.92">ШАХМАТЫ</text>
+</svg>

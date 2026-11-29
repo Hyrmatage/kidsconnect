@@ -1,0 +1,240 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  PARENT
+  ORGANIZER
+  ADMIN
+}
+
+enum Gender {
+  ANY
+  MALE
+  FEMALE
+}
+
+enum EnrollmentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum NotificationType {
+  ENROLLMENT_STATUS
+  NEW_ENROLLMENT
+  SCHEDULE_CHANGE
+  RECOMMENDATION
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  fullName     String   @map("full_name")
+  phone        String?
+  city         String   @default("г. Иркутск")
+  role         UserRole @default(PARENT)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  children       Child[]
+  organizedClubs Club[]         @relation("OrganizerClubs")
+  enrollments    Enrollment[]
+  reviews        Review[]
+  favorites      Favorite[]
+  notifications  Notification[]
+  consentAcceptedAt DateTime? @map("consent_accepted_at")
+
+  @@map("users")
+}
+
+model Child {
+  id        Int      @id @default(autoincrement())
+  parentId  Int      @map("parent_id")
+  name      String
+  birthDate DateTime @map("birth_date")
+  gender    Gender   @default(ANY)
+  lat       Float?   // Домашняя точка для ранжирования ближайших кружков
+  lng       Float?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  parent      User            @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  interests   ChildInterest[]
+  enrollments Enrollment[]
+
+  @@map("children")
+}
+
+model Category {
+  id       Int    @id @default(autoincrement())
+  parentId Int?   @map("parent_id")
+  name     String
+  slug     String @unique
+
+  parent         Category?       @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children       Category[]      @relation("CategoryTree")
+  clubs          Club[]
+  childInterests ChildInterest[]
+
+  @@map("categories")
+}
+
+model ChildInterest {
+  childId    Int @map("child_id")
+  categoryId Int @map("category_id")
+
+  child    Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([childId, categoryId])
+  @@map("child_interests")
+}
+
+model Club {
+  id             Int      @id @default(autoincrement())
+  organizerId    Int      @map("organizer_id")
+  categoryId     Int      @map("category_id")
+  title          String
+  hashtag        String?
+  description    String   @db.Text
+  imageUrl       String?  @map("image_url")
+  ageMin         Int      @map("age_min")
+  ageMax         Int      @map("age_max")
+  genderAllowed  Gender   @default(ANY) @map("gender_allowed")
+  isFree         Boolean  @default(false) @map("is_free")
+  firstFree      Boolean  @default(false) @map("first_free")
+  priceAmount    Int      @default(0) @map("price_amount")
+  priceUnit      String?  @map("price_unit") // "занятие", "месяц", "8 занятий"
+  enrollmentOpen Boolean  @default(true) @map("enrollment_open")
+  city           String   @default("г. Иркутск")
+  address        String
+  venueName      String   @map("venue_name")
+  lat            Float
+  lng            Float
+  contactPhone   String?  @map("contact_phone")
+  contactEmail   String?  @map("contact_email")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organizer     User           @relation("OrganizerClubs", fields: [organizerId], references: [id], onDelete: Cascade)
+  category      Category       @relation(fields: [categoryId], references: [id])
+  groups        Group[]
+  programLevels ProgramLevel[]
+  reviews       Review[]
+  favorites     Favorite[]
+
+  @@index([categoryId])
+  @@index([isFree, enrollmentOpen])
+  @@index([ageMin, ageMax])
+  @@map("clubs")
+}
+
+model Group {
+  id             Int    @id @default(autoincrement())
+  clubId         Int    @map("club_id")
+  title          String
+  coachName      String @map("coach_name")
+  capacity       Int    @default(20)
+  enrolledCount  Int    @default(0) @map("enrolled_count")
+  durationMonths Int    @default(12) @map("duration_months")
+
+  club        Club         @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  schedules   Schedule[]
+  enrollments Enrollment[]
+
+  @@map("groups")
+}
+
+model Schedule {
+  id         Int      @id @default(autoincrement())
+  groupId    Int      @map("group_id")
+  daysOfWeek String[] @map("days_of_week") // Например: ["Пн", "Ср", "Пт"]
+  startTime  String   @map("start_time")   // "09:00"
+  endTime    String   @map("end_time")     // "10:30"
+
+  group       Group        @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  enrollments Enrollment[]
+
+  @@map("schedules")
+}
+
+model ProgramLevel {
+  id          Int    @id @default(autoincrement())
+  clubId      Int    @map("club_id")
+  levelTitle  String @map("level_title") // "Базовый уровень", "Углубленный уровень"
+  contentText String @map("content_text") @db.Text
+  sortOrder   Int    @default(0) @map("sort_order")
+
+  club Club @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@map("program_levels")
+}
+
+model Enrollment {
+  id              Int              @id @default(autoincrement())
+  userId          Int              @map("user_id")
+  childId         Int              @map("child_id")
+  groupId         Int              @map("group_id")
+  scheduleId      Int?             @map("schedule_id")
+  status          EnrollmentStatus @default(PENDING)
+  parentPhone     String           @map("parent_phone")
+  comment         String?
+  rejectionReason String?          @map("rejection_reason")
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child    Child     @relation(fields: [childId], references: [id], onDelete: Cascade)
+  group    Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  schedule Schedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+
+  @@map("enrollments")
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  clubId    Int      @map("club_id")
+  userId    Int      @map("user_id")
+  rating    Int
+  text      String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  club Club @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([clubId, userId])
+  @@map("reviews")
+}
+
+model Favorite {
+  userId    Int      @map("user_id")
+  clubId    Int      @map("club_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  club Club @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@id([userId, clubId])
+  @@map("favorites")
+}
+
+model Notification {
+  id        Int              @id @default(autoincrement())
+  userId    Int              @map("user_id")
+  type      NotificationType
+  title     String
+  message   String
+  linkUrl   String?          @map("link_url")
+  isRead    Boolean          @default(false) @map("is_read")
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@map("notifications")
+}
