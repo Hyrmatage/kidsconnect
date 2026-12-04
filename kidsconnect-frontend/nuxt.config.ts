@@ -1,14 +1,21 @@
 const backendUrl = process.env.NUXT_BACKEND_URL || 'http://localhost:4000'
+const isStaticBuild = process.env.NUXT_STATIC_BUILD === 'true'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  ssr: false,
+  devtools: { enabled: false },
   modules: ['@pinia/nuxt'],
   css: ['~/assets/css/main.css'],
-  routeRules: {
-    '/api/**': { proxy: `${backendUrl}/api/**` }
-  },
+  ...(isStaticBuild
+    ? {}
+    : {
+        routeRules: {
+          '/api/**': { proxy: `${backendUrl}/api/**` }
+        }
+      }),
   app: {
+    baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
       title: 'KidsConnect — Интегратор детских кружков',
       htmlAttrs: { lang: 'ru' },

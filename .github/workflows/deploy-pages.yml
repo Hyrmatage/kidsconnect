@@ -1,0 +1,58 @@
+name: Deploy KidsConnect Frontend to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install and Generate Static Site
+        working-directory: kidsconnect-frontend
+        env:
+          NUXT_STATIC_BUILD: "true"
+          NUXT_APP_BASE_URL: "/${{ github.event.repository.name }}/"
+          NUXT_PUBLIC_YANDEX_MAPS_API_KEY: "${{ secrets.YANDEX_MAPS_API_KEY }}"
+        run: |
+          npm install
+          npx nuxt generate
+          cp .output/public/index.html .output/public/404.html
+          touch .output/public/.nojekyll
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: kidsconnect-frontend/.output/public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
