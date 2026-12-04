@@ -63,7 +63,8 @@ export default defineNuxtPlugin(() => {
 
     try {
       const resp = await nativeFetch(input, init)
-      if (resp.status >= 500) {
+      const ct = resp.headers.get('content-type') || ''
+      if (resp.status >= 500 || !ct.includes('application/json')) {
         useMockOnly = true
         return buildMockResponse(parsedUrl, apiIdx, input, init)
       }
