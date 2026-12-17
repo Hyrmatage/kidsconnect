@@ -54,7 +54,7 @@
                 class="kc-btn kc-btn-secondary"
                 @click="toggleFavorite"
               >
-                {{ isFavorite ? '♥ В избранном' : '<AppIcon name="heart" :size="15" /> В избранное' }}
+                <AppIcon name="heart" :size="15" /> {{ isFavorite ?'♥ В избранном':'В избранное' }}
               </button>
               <button
   type="button"
@@ -158,7 +158,7 @@
           <div v-for="rev in club.reviews" :key="rev.id" class="review-item">
             <div class="review-meta">
               <strong>{{ rev.user.fullName }}</strong>
-              <span class="stars-display">{{ '<AppIcon name="star" :size="15" :filled="true" />'.repeat(rev.rating) }}{{ '☆'.repeat(5 - rev.rating) }}</span>
+              <span class="stars-display"><span class="kc-rating-stars"><AppIcon v-for="n in 5" :key="n" name="star" :size="15" :filled="n <= Math.round(Number(rev.rating) || 0)" /></span>{{ '☆'.repeat(5 - rev.rating) }}</span>
               <span class="muted">{{ new Date(rev.createdAt).toLocaleDateString('ru-RU') }}</span>
             </div>
             <p class="review-text">{{ rev.text }}</p>

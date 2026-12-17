@@ -37,7 +37,7 @@
             :title="localFav ? 'Убрать из избранного' : 'В избранное'"
             @click="toggleFav"
           >
-            {{ localFav ? '♥' : '<AppIcon name="heart" :size="15" />' }}
+            <AppIcon name="heart" :size="15" /> {{ localFav ?'♥':'' }}
           </button>
         </div>
       </div>

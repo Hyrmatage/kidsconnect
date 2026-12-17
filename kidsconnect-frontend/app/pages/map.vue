@@ -19,9 +19,7 @@
         </select>
         <select v-model="categoryId" class="kc-select map-select">
           <option value="">Все направления</option>
-          <option v-for="cat in flatCategories" :key="cat.id" :value="String(cat.id)">
-            {{ cat.label }}
-          </option>
+          <option v-for="cat in flatCategories" :key="cat.id" :value="String(cat.id)">{{ cat.label }}</option>
         </select>
       </div>
 
@@ -32,7 +30,7 @@
           :disabled="location.detecting"
           @click="locateMeOnMap"
         >
-          {{ location.detecting ? 'Определяем...' : '<AppIcon name="target" :size="15" /> Моё местоположение' }}
+          <AppIcon name="target" :size="15" /> {{ location.detecting ?'Определяем...':'Моё местоположение' }}
         </button>
         <NuxtLink to="/" class="kc-btn kc-btn-secondary">Списком ☰</NuxtLink>
       </div>

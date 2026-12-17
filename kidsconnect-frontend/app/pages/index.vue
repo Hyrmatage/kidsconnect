@@ -32,7 +32,7 @@
           :disabled="location.detecting"
           @click="toggleNearby"
         >
-          {{ location.detecting ? 'Определяем...' : sortByDistance ? '<AppIcon name="target" :size="15" /> Сначала ближайшие ✓' : '<AppIcon name="target" :size="15" /> Рядом со мной' }}
+          <AppIcon name="target" :size="15" /> {{ location.detecting ?'Определяем...': sortByDistance ?'Сначала ближайшие ✓':'Рядом со мной' }}
         </button>
       </div>
 

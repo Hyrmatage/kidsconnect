@@ -35,7 +35,7 @@
               :disabled="location.detecting"
               @click="onDetectLocation"
             >
-              {{ location.detecting ? 'Определяем...' : '<AppIcon name="target" :size="15" /> Определить моё местоположение' }}
+              <AppIcon name="target" :size="15" /> {{ location.detecting ?'Определяем...':'Определить моё местоположение' }}
             </button>
 
             <div v-if="location.geoError" class="kc-geo-err">{{ location.geoError }}</div>

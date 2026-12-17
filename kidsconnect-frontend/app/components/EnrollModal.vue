@@ -84,9 +84,7 @@
         <div class="kc-field">
           <label class="kc-label">Группа</label>
           <select v-model.number="selectedGroupId" class="kc-select" required>
-            <option v-for="g in club.groups" :key="g.id" :value="g.id">
-              {{ g.title }} — {{ g.coachName }} (свободно {{ Math.max(0, g.capacity - g.enrolledCount) }} из {{ g.capacity }})
-            </option>
+            <option v-for="g in club.groups" :key="g.id" :value="g.id">{{ g.title }} — {{ g.coachName }} (свободно {{ Math.max(0, g.capacity - g.enrolledCount) }} из {{ g.capacity }})</option>
           </select>
         </div>
 

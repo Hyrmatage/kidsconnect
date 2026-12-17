@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'kidsconnect_mock_db_v3'
+const STORAGE_KEY = 'kidsconnect_mock_db_v4'
 const CITY_COORDS = {
   'Новосибирск': { lat: 55.0302, lng: 82.9204 },
   'Иркутск': { lat: 52.2869, lng: 104.3050 },
@@ -27,7 +27,8 @@ function buildInitialState() {
     categories: [
       { id: 1, name: 'Школы искусств и творчество', slug: 'art', children: [
         { id: 101, name: 'Художественные школы', slug: 'art-school', parentId: 1 },
-        { id: 102, name: 'Хореография (танцы)', slug: 'dance', parentId: 1 }
+        { id: 102, name: 'Хореография (танцы)', slug: 'dance', parentId: 1 },
+        { id: 103, name: 'Музыкальные школы', slug: 'music', parentId: 1 }
       ]},
       { id: 2, name: 'Информационные технологии', slug: 'it', children: [
         { id: 201, name: 'Робототехника', slug: 'robotics', parentId: 2 },
@@ -36,10 +37,12 @@ function buildInitialState() {
       { id: 3, name: 'Дворцы творчества', slug: 'palace', children: [] },
       { id: 4, name: 'Спорт и единоборства', slug: 'sport', children: [
         { id: 401, name: 'Дзюдо и борьба', slug: 'judo', parentId: 4 },
-        { id: 402, name: 'Плавание', slug: 'swimming', parentId: 4 }
+        { id: 402, name: 'Плавание', slug: 'swimming', parentId: 4 },
+        { id: 403, name: 'Лёгкая атлетика', slug: 'athletics', parentId: 4 }
       ]},
       { id: 5, name: 'Интеллект и языки', slug: 'intellect', children: [
-        { id: 501, name: 'Шахматы', slug: 'chess', parentId: 5 }
+        { id: 501, name: 'Шахматы', slug: 'chess', parentId: 5 },
+        { id: 502, name: 'Иностранные языки', slug: 'languages', parentId: 5 }
       ]}
     ],
     clubs: [
@@ -49,8 +52,8 @@ function buildInitialState() {
         lat: 55.0415, lng: 82.9178, phone: '+7 (383) 200-11-22', email: 'coach@kidsconnect.ru',
         ageMin: 8, ageMax: 17, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 4500, priceUnit: 'месяц',
         enrollmentOpen: true, imagePath: 'images/clubs/programming.svg',
-        description: 'Практические занятия по Python, созданию игр и алгоритмическому мышлению.',
-        programs: [{ id: 1, level: 'Базовый', title: 'Основы Python (72 ч)', content: 'Циклы, функции, мини-игры.' }],
+        description: 'Практические занятия по Python, созданию игр и алгоритмическому мышлению с элементами шахматной тактики.',
+        programs: [{ id: 1, level: 'Базовый', title: 'Основы Python (72 ч)', content: 'Циклы, функции, мини-игры и логические задачи.' }],
         groups: [{ id: 11, title: 'Начальный поток (8–12 лет)', coachName: 'Петрова Елена Александровна', capacity: 20, enrolledCount: 14, duration: '9 мес.',
           schedules: [{ id: 101, daysOfWeek: ['Вт', 'Чт'], startTime: '16:00', endTime: '17:30' }, { id: 102, daysOfWeek: ['Сб'], startTime: '11:00', endTime: '12:30' }]
         }],
@@ -62,25 +65,25 @@ function buildInitialState() {
         lat: 55.0189, lng: 82.9379, phone: '+7 (383) 217-91-41', email: 'info@kidsconnect.ru',
         ageMin: 6, ageMax: 18, genderAllowed: 'ANY', isFree: true, firstFree: false, priceAmount: 0, priceUnit: 'месяц',
         enrollmentOpen: true, imagePath: 'images/clubs/creativity-palace.svg',
-        description: 'Муниципальный дворец творчества: технические кружки, изостудия и спорт.',
+        description: 'Муниципальный дворец детского творчества: технические кружки, изостудия, театр и спортивные секции.',
         programs: [{ id: 2, level: 'Ознакомительный', title: 'Многопрофильная программа', content: 'Творческие и технические мастерские.' }],
         groups: [{ id: 12, title: 'Основной поток', coachName: 'Педагоги ДТД УМ «Юниор»', capacity: 25, enrolledCount: 19, duration: '12 мес.',
           schedules: [{ id: 103, daysOfWeek: ['Пн', 'Ср', 'Пт'], startTime: '15:00', endTime: '16:30' }]
         }],
-        reviews: [{ id: 2, userId: 1, authorName: 'Елена О.', rating: 5, text: 'Много бесплатных секций.', createdAt: '2026-11-18T12:00:00.000Z' }]
+        reviews: [{ id: 2, userId: 1, authorName: 'Елена О.', rating: 5, text: 'Много бесплатных секций и внимательные педагоги.', createdAt: '2026-11-18T12:00:00.000Z' }]
       },
       {
         id: 3, organizerId: 2, title: 'Школа робототехники «Лига Роботов»', tag: 'Роботы', categoryId: 201,
-        city: 'Новосибирск', venueName: 'Лига Роботов', address: 'г. Новосибирск, ул. Немировича-Данченко, 142',
+        city: 'Новосибирск', venueName: 'Лига Роботов (Горский)', address: 'г. Новосибирск, ул. Немировича-Данченко, 142',
         lat: 54.9917, lng: 82.9059, phone: '+7 (383) 280-45-90', email: 'coach@kidsconnect.ru',
         ageMin: 6, ageMax: 16, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 4800, priceUnit: 'месяц',
         enrollmentOpen: true, imagePath: 'images/clubs/robotics.svg',
-        description: 'Конструирование и программирование роботов на LEGO Education и Arduino.',
-        programs: [{ id: 3, level: 'Базовый', title: 'Механика и датчики', content: 'Сборка автономных роботов.' }],
+        description: 'Конструирование и программирование роботов на LEGO Education и Arduino, подготовка к соревнованиям.',
+        programs: [{ id: 3, level: 'Базовый', title: 'Механика и датчики', content: 'Сборка автономных роботов и алгоритмы.' }],
         groups: [{ id: 13, title: 'Инженеры выходного дня', coachName: 'Петрова Елена Александровна', capacity: 16, enrolledCount: 11, duration: '9 мес.',
           schedules: [{ id: 104, daysOfWeek: ['Сб', 'Вс'], startTime: '11:00', endTime: '13:00' }]
         }],
-        reviews: []
+        reviews: [{ id: 3, userId: 1, authorName: 'Олег Б.', rating: 5, text: 'Отличные наборы деталей, дети реально понимают физику и код.', createdAt: '2026-11-10T14:00:00.000Z' }]
       },
       {
         id: 4, organizerId: 11, title: 'Бассейн «Нептун» — Секция плавания', tag: 'Плавание', categoryId: 402,
@@ -88,49 +91,166 @@ function buildInitialState() {
         lat: 55.0748, lng: 82.9482, phone: '+7 (383) 276-33-15', email: 'swim@kidsconnect.ru',
         ageMin: 6, ageMax: 17, genderAllowed: 'ANY', isFree: false, firstFree: false, priceAmount: 4400, priceUnit: '8 занятий',
         enrollmentOpen: true, imagePath: 'images/clubs/swimming.svg',
-        description: 'Спортивное плавание всех стилей, укрепление осанки и выносливости.',
-        programs: [{ id: 4, level: 'Базовый', title: 'Кроль и спина', content: 'Постановка дыхания и техники.' }],
+        description: 'Обучение спортивному плаванию всех стилей, укрепление осанки и выносливости под руководством тренеров СШОР.',
+        programs: [{ id: 4, level: 'Базовый', title: 'Кроль и спина', content: 'Постановка дыхания и техники старта.' }],
         groups: [{ id: 14, title: 'Оздоровительная группа', coachName: 'Соколов Игорь Викторович', capacity: 15, enrolledCount: 10, duration: '10 мес.',
           schedules: [{ id: 105, daysOfWeek: ['Пн', 'Ср', 'Пт'], startTime: '17:30', endTime: '18:30' }]
+        }],
+        reviews: [{ id: 4, userId: 1, authorName: 'Марина К.', rating: 5, text: 'Чистая вода, удобный график вечером после школы.', createdAt: '2026-11-05T09:00:00.000Z' }]
+      },
+      {
+        id: 5, organizerId: 12, title: 'Детская музыкальная школа № 1', tag: 'Музыка', categoryId: 103,
+        city: 'Новосибирск', venueName: 'ДМШ № 1 им. А. С. Зацепина', address: 'г. Новосибирск, ул. Свердлова, 13',
+        lat: 55.0235, lng: 82.9218, phone: '+7 (383) 223-41-10', email: 'music@kidsconnect.ru',
+        ageMin: 6, ageMax: 15, genderAllowed: 'ANY', isFree: true, firstFree: false, priceAmount: 0, priceUnit: 'месяц',
+        enrollmentOpen: true, imagePath: 'images/clubs/art-school.svg',
+        description: 'Обучение игре на фортепиано, гитаре, скрипке, хоровое пение и сольфеджио по предпрофессиональным программам.',
+        programs: [{ id: 5, level: 'Базовый', title: 'Фортепиано и сольфеджио', content: 'Постановка рук, нотная грамота, концертные выступления.' }],
+        groups: [{ id: 15, title: 'Младший класс (6–10 лет)', coachName: 'Орлова Наталья Сергеевна', capacity: 18, enrolledCount: 13, duration: '12 мес.',
+          schedules: [{ id: 106, daysOfWeek: ['Вт', 'Чт'], startTime: '15:00', endTime: '16:30' }]
         }],
         reviews: []
       },
       {
-        id: 5, organizerId: 2, title: 'Секция дзюдо (СК «Вымпел»)', tag: 'Дзюдо', categoryId: 401,
+        id: 6, organizerId: 13, title: 'СШОР по лёгкой атлетике «Спартак»', tag: 'Атлетика', categoryId: 403,
+        city: 'Новосибирск', venueName: 'Стадион «Спартак»', address: 'г. Новосибирск, ул. Мичурина, 10',
+        lat: 55.0365, lng: 82.9270, phone: '+7 (383) 224-67-89', email: 'run@kidsconnect.ru',
+        ageMin: 7, ageMax: 17, genderAllowed: 'ANY', isFree: true, firstFree: true, priceAmount: 0, priceUnit: 'месяц',
+        enrollmentOpen: true, imagePath: 'images/clubs/judo.svg',
+        description: 'Общая физическая подготовка, спринт, прыжки в длину и подготовка к городским соревнованиям.',
+        programs: [{ id: 6, level: 'Начальный', title: 'Бег и координация', content: 'Разминка, техника бега, эстафеты и ОФП.' }],
+        groups: [{ id: 16, title: 'Юношеская группа', coachName: 'Кузнецов Андрей Павлович', capacity: 22, enrolledCount: 16, duration: '12 мес.',
+          schedules: [{ id: 107, daysOfWeek: ['Пн', 'Ср', 'Пт'], startTime: '16:30', endTime: '18:00' }]
+        }],
+        reviews: []
+      },
+      {
+        id: 7, organizerId: 14, title: 'Языковой центр «ЛингваСтарт»', tag: 'Английский', categoryId: 502,
+        city: 'Новосибирск', venueName: 'Центр «ЛингваСтарт»', address: 'г. Новосибирск, ул. Гоголя, 15',
+        lat: 55.0432, lng: 82.9312, phone: '+7 (383) 291-15-40', email: 'lang@kidsconnect.ru',
+        ageMin: 6, ageMax: 17, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 4200, priceUnit: 'месяц',
+        enrollmentOpen: true, imagePath: 'images/clubs/chess.svg',
+        description: 'Разговорный английский для школьников в мини-группах, подготовка к олимпиадам и игровые клубы.',
+        programs: [{ id: 7, level: 'Базовый', title: 'Разговорный английский A1–B1', content: 'Аудирование, диалоги, проектная работа.' }],
+        groups: [{ id: 17, title: 'Группа 8–12 лет', coachName: 'Белова Мария Дмитриевна', capacity: 12, enrolledCount: 9, duration: '9 мес.',
+          schedules: [{ id: 108, daysOfWeek: ['Вт', 'Чт'], startTime: '17:00', endTime: '18:15' }]
+        }],
+        reviews: []
+      },
+      {
+        id: 8, organizerId: 2, title: 'Секция дзюдо (СК «Вымпел»)', tag: 'Дзюдо', categoryId: 401,
         city: 'Иркутск', venueName: 'СК «Вымпел»', address: 'г. Иркутск, ул. Ленина, 18',
         lat: 52.2855, lng: 104.2810, phone: '+7 (3952) 55-12-34', email: 'coach@kidsconnect.ru',
         ageMin: 7, ageMax: 16, genderAllowed: 'ANY', isFree: true, firstFree: true, priceAmount: 0, priceUnit: 'месяц',
         enrollmentOpen: true, imagePath: 'images/clubs/judo.svg',
-        description: 'Дисциплина, безопасная техника падений, ОФП и юношеские разряды.',
-        programs: [{ id: 5, level: 'Начальный', title: 'Основы борьбы', content: 'Акробатика и базовые броски.' }],
-        groups: [{ id: 15, title: 'Младшая сборная (7–12 лет)', coachName: 'Петрова Елена Александровна', capacity: 20, enrolledCount: 15, duration: '12 мес.',
-          schedules: [{ id: 106, daysOfWeek: ['Пн', 'Ср', 'Пт'], startTime: '18:00', endTime: '19:30' }]
+        description: 'Дисциплина, безопасная техника падений, ОФП и подготовка к юношеским разрядам по дзюдо.',
+        programs: [{ id: 8, level: 'Начальный', title: 'Основы борьбы и страховки', content: 'Акробатика и базовые броски.' }],
+        groups: [{ id: 18, title: 'Младшая сборная (7–12 лет)', coachName: 'Петрова Елена Александровна', capacity: 20, enrolledCount: 15, duration: '12 мес.',
+          schedules: [{ id: 109, daysOfWeek: ['Пн', 'Ср', 'Пт'], startTime: '18:00', endTime: '19:30' }]
+        }],
+        reviews: [{ id: 5, userId: 1, authorName: 'Дмитрий В.', rating: 5, text: 'Тренер отлично держит дисциплину, ребёнок стал увереннее.', createdAt: '2026-11-02T16:00:00.000Z' }]
+      },
+      {
+        id: 9, organizerId: 15, title: 'Детская художественная студия «Палитра»', tag: 'Рисование', categoryId: 101,
+        city: 'Иркутск', venueName: 'Арт-пространство «Палитра»', address: 'г. Иркутск, ул. Карла Маркса, 26',
+        lat: 52.2830, lng: 104.2895, phone: '+7 (3952) 44-90-12', email: 'art@kidsconnect.ru',
+        ageMin: 5, ageMax: 15, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 3600, priceUnit: 'месяц',
+        enrollmentOpen: true, imagePath: 'images/clubs/art-school.svg',
+        description: 'Академический рисунок, акварель, гуашь, лепка и подготовка портфолио для художественных школ.',
+        programs: [{ id: 9, level: 'Базовый', title: 'Цвет и композиция', content: 'Работа с натурой, цветоведение, выставочные работы.' }],
+        groups: [{ id: 19, title: 'Творческая мастерская', coachName: 'Морозова Ольга Игоревна', capacity: 12, enrolledCount: 8, duration: '9 мес.',
+          schedules: [{ id: 110, daysOfWeek: ['Вт', 'Чт'], startTime: '15:30', endTime: '17:00' }]
         }],
         reviews: []
       },
       {
-        id: 6, organizerId: 12, title: 'Студия современной хореографии «Импульс»', tag: 'Танцы', categoryId: 102,
+        id: 10, organizerId: 16, title: 'Школа робототехники «БайкалТех»', tag: 'БайкалТех', categoryId: 201,
+        city: 'Иркутск', venueName: 'Центр «БайкалТех»', address: 'г. Иркутск, ул. Поленова, 19',
+        lat: 52.2901, lng: 104.3082, phone: '+7 (3952) 60-22-18', email: 'baikal@kidsconnect.ru',
+        ageMin: 7, ageMax: 16, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 4100, priceUnit: 'месяц',
+        enrollmentOpen: true, imagePath: 'images/clubs/robotics.svg',
+        description: 'Схемотехника, 3D-печать и программирование микроконтроллеров для школьников Иркутска.',
+        programs: [{ id: 10, level: 'Базовый', title: 'Arduino и 3D-моделирование', content: 'Сборка умных устройств и датчиков.' }],
+        groups: [{ id: 20, title: 'Инженерный класс', coachName: 'Егоров Сергей Николаевич', capacity: 14, enrolledCount: 10, duration: '9 мес.',
+          schedules: [{ id: 111, daysOfWeek: ['Сб'], startTime: '10:30', endTime: '12:30' }]
+        }],
+        reviews: []
+      },
+      {
+        id: 11, organizerId: 17, title: 'Студия современной хореографии «Импульс»', tag: 'Танцы', categoryId: 102,
         city: 'Москва', venueName: 'КЦ «Импульс»', address: 'г. Москва, ул. Тверская, 22',
         lat: 55.7652, lng: 37.6048, phone: '+7 (495) 510-22-11', email: 'dance@kidsconnect.ru',
         ageMin: 5, ageMax: 16, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 5500, priceUnit: 'месяц',
         enrollmentOpen: true, imagePath: 'images/clubs/dance.svg',
-        description: 'Современные танцы, ритмика, растяжка и отчётные концерты.',
-        programs: [{ id: 6, level: 'Базовый', title: 'Эстрадный танец', content: 'Постановка корпуса и ритмика.' }],
-        groups: [{ id: 16, title: 'Группа 6–11 лет', coachName: 'Волкова Дарья Сергеевна', capacity: 18, enrolledCount: 12, duration: '9 мес.',
-          schedules: [{ id: 107, daysOfWeek: ['Пн', 'Ср'], startTime: '17:00', endTime: '18:30' }]
+        description: 'Современные танцы, ритмика, растяжка и выступления на сцене.',
+        programs: [{ id: 11, level: 'Базовый', title: 'Ритмика и эстрадный танец', content: 'Постановка корпуса и отчётные концерты.' }],
+        groups: [{ id: 21, title: 'Группа 6–11 лет', coachName: 'Волкова Дарья Сергеевна', capacity: 18, enrolledCount: 12, duration: '9 мес.',
+          schedules: [{ id: 112, daysOfWeek: ['Пн', 'Ср'], startTime: '17:00', endTime: '18:30' }]
         }],
         reviews: []
       },
       {
-        id: 7, organizerId: 13, title: 'Шахматная академия «Гроссмейстер»', tag: 'Шахматы', categoryId: 501,
+        id: 12, organizerId: 18, title: 'Академия программирования «Кодология»', tag: 'Код', categoryId: 202,
+        city: 'Москва', venueName: 'Технопарк «Кодология»', address: 'г. Москва, ул. Покровка, 28',
+        lat: 55.7595, lng: 37.6489, phone: '+7 (495) 640-88-12', email: 'code@kidsconnect.ru',
+        ageMin: 9, ageMax: 17, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 6200, priceUnit: 'месяц',
+        enrollmentOpen: true, imagePath: 'images/clubs/programming.svg',
+        description: 'Создание веб-сайтов, игр на Unity и подготовка к олимпиадам по информатике.',
+        programs: [{ id: 12, level: 'Базовый', title: 'Веб-разработка и алгоритмы', content: 'HTML, CSS, JavaScript и командные проекты.' }],
+        groups: [{ id: 22, title: 'Юные разработчики', coachName: 'Тихонов Максим Андреевич', capacity: 16, enrolledCount: 11, duration: '9 мес.',
+          schedules: [{ id: 113, daysOfWeek: ['Вт', 'Чт'], startTime: '17:30', endTime: '19:00' }]
+        }],
+        reviews: []
+      },
+      {
+        id: 13, organizerId: 19, title: 'Детский шахматный клуб «Белая ладья»', tag: 'Шахматы', categoryId: 501,
+        city: 'Москва', venueName: 'Клуб «Белая ладья»', address: 'г. Москва, ул. Остоженка, 14',
+        lat: 55.7415, lng: 37.5990, phone: '+7 (495) 712-33-44', email: 'ladya@kidsconnect.ru',
+        ageMin: 5, ageMax: 15, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 4900, priceUnit: 'месяц',
+        enrollmentOpen: true, imagePath: 'images/clubs/chess.svg',
+        description: 'Обучение шахматам в игровой форме, разбор партий и ежемесячные турниры с обсчётом рейтинга.',
+        programs: [{ id: 13, level: 'Базовый', title: 'Тактика и эндшпиль', content: 'Комбинации, защита и турнирная практика.' }],
+        groups: [{ id: 23, title: 'Начальный разряд', coachName: 'Лавров Кирилл Олегович', capacity: 16, enrolledCount: 10, duration: '9 мес.',
+          schedules: [{ id: 114, daysOfWeek: ['Сб', 'Вс'], startTime: '12:00', endTime: '13:30' }]
+        }],
+        reviews: []
+      },
+      {
+        id: 14, organizerId: 20, title: 'Шахматная академия «Гроссмейстер»', tag: 'Шахматы', categoryId: 501,
         city: 'Санкт-Петербург', venueName: 'Клуб «Гроссмейстер»', address: 'г. Санкт-Петербург, Невский пр., 88',
         lat: 59.9324, lng: 30.3519, phone: '+7 (812) 401-77-88', email: 'chess@kidsconnect.ru',
         ageMin: 5, ageMax: 16, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 4200, priceUnit: 'месяц',
         enrollmentOpen: true, imagePath: 'images/clubs/chess.svg',
-        description: 'Обучение шахматам от нуля до разрядов и турнирная практика.',
-        programs: [{ id: 7, level: 'Базовый', title: 'Дебют и тактика', content: 'Правила и основы эндшпиля.' }],
-        groups: [{ id: 17, title: 'Начинающие шахматисты', coachName: 'Громов Алексей Павлович', capacity: 16, enrolledCount: 9, duration: '9 мес.',
-          schedules: [{ id: 108, daysOfWeek: ['Вт', 'Чт', 'Сб'], startTime: '16:30', endTime: '18:00' }]
+        description: 'Обучение шахматам от нуля до разрядов, турнирная практика и разбор классических партий.',
+        programs: [{ id: 14, level: 'Базовый', title: 'Дебют и тактика', content: 'Правила, мат в 2 хода и основы эндшпиля.' }],
+        groups: [{ id: 24, title: 'Начинающие шахматисты', coachName: 'Громов Алексей Павлович', capacity: 16, enrolledCount: 9, duration: '9 мес.',
+          schedules: [{ id: 115, daysOfWeek: ['Вт', 'Чт', 'Сб'], startTime: '16:30', endTime: '18:00' }]
+        }],
+        reviews: []
+      },
+      {
+        id: 15, organizerId: 21, title: 'Студия живописи «Невская акварель»', tag: 'Живопись', categoryId: 101,
+        city: 'Санкт-Петербург', venueName: 'Студия «Невская акварель»', address: 'г. Санкт-Петербург, ул. Большая Конюшенная, 11',
+        lat: 59.9375, lng: 30.3245, phone: '+7 (812) 315-90-45', email: 'aquarel@kidsconnect.ru',
+        ageMin: 6, ageMax: 16, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 3900, priceUnit: 'месяц',
+        enrollmentOpen: true, imagePath: 'images/clubs/art-school.svg',
+        description: 'Живопись, графика, скетчинг и история искусств для детей и подростков.',
+        programs: [{ id: 15, level: 'Базовый', title: 'Акварель и графика', content: 'Светотень, перспектива и пленэры.' }],
+        groups: [{ id: 25, title: 'Юные художники', coachName: 'Савельева Ирина Викторовна', capacity: 14, enrolledCount: 10, duration: '9 мес.',
+          schedules: [{ id: 116, daysOfWeek: ['Пн', 'Чт'], startTime: '16:00', endTime: '17:30' }]
+        }],
+        reviews: []
+      },
+      {
+        id: 16, organizerId: 22, title: 'Детская школа плавания «Дельфин»', tag: 'Плавание', categoryId: 402,
+        city: 'Санкт-Петербург', venueName: 'Бассейн «Дельфин»', address: 'г. Санкт-Петербург, Лиговский пр., 50',
+        lat: 59.9225, lng: 30.3585, phone: '+7 (812) 571-44-20', email: 'delfin@kidsconnect.ru',
+        ageMin: 5, ageMax: 15, genderAllowed: 'ANY', isFree: false, firstFree: false, priceAmount: 4600, priceUnit: '8 занятий',
+        enrollmentOpen: true, imagePath: 'images/clubs/swimming.svg',
+        description: 'Обучение уверенному плаванию в тёплом бассейне, постановка дыхания и оздоровительные тренировки.',
+        programs: [{ id: 16, level: 'Начальный', title: 'Уверенное плавание', content: 'Техника кроля, брасса и работа ног.' }],
+        groups: [{ id: 26, title: 'Группа 6–10 лет', coachName: 'Фёдоров Павел Игоревич', capacity: 15, enrolledCount: 11, duration: '10 мес.',
+          schedules: [{ id: 117, daysOfWeek: ['Вт', 'Чт'], startTime: '17:00', endTime: '18:00' }]
         }],
         reviews: []
       }
@@ -142,11 +262,11 @@ function buildInitialState() {
     ],
     children: [
       { id: 1, userId: 1, name: 'Артём', birthDate: '2016-05-14', gender: 'MALE', interestIds: [201, 202, 401], wishlistIds: [3] },
-      { id: 2, userId: 1, name: 'София', birthDate: '2019-09-20', gender: 'FEMALE', interestIds: [101, 102], wishlistIds: [6] }
+      { id: 2, userId: 1, name: 'София', birthDate: '2019-09-20', gender: 'FEMALE', interestIds: [101, 102], wishlistIds: [9] }
     ],
     enrollments: [
       { id: 1, userId: 1, childId: 1, clubId: 1, groupId: 11, scheduleId: 102, parentPhone: '+7 (999) 123-45-67', comment: 'Опыт в Scratch', status: 'APPROVED', rejectionReason: null, createdAt: '2026-11-20T09:00:00.000Z' },
-      { id: 2, userId: 1, childId: 1, clubId: 5, groupId: 15, scheduleId: 106, parentPhone: '+7 (999) 123-45-67', comment: 'На пробное занятие', status: 'PENDING', rejectionReason: null, createdAt: '2026-11-25T14:30:00.000Z' }
+      { id: 2, userId: 1, childId: 1, clubId: 8, groupId: 18, scheduleId: 109, parentPhone: '+7 (999) 123-45-67', comment: 'На пробное занятие', status: 'PENDING', rejectionReason: null, createdAt: '2026-11-25T14:30:00.000Z' }
     ],
     notifications: [
       { id: 1, userId: 1, title: 'Заявка одобрена', message: 'Артём зачислен в клуб «Код и Логика» — Python и шахматы.', isRead: false, createdAt: '2026-11-21T11:00:00.000Z' },
@@ -218,7 +338,19 @@ export function createMockApiHandler(options = {}) {
     const rating = reviews.length ? Math.round((reviews.reduce((s, r) => s + Number(r.rating || 5), 0) / reviews.length) * 10) / 10 : 4.8
     const img = club.imagePath?.startsWith('http') ? club.imagePath : `${baseUrl}${(club.imagePath || 'images/clubs/creativity-palace.svg').replace(/^\/+/, '')}`
     const distanceKm = uLat !== null && uLng !== null && club.lat && club.lng ? haversineKm(uLat, uLng, club.lat, club.lng) : null
-    return { ...club, imageUrl: img, category: cat, rating, reviewsCount: reviews.length, reviews, distanceKm }
+    return {
+      ...club,
+      latitude: club.lat,
+      longitude: club.lng,
+      coords: [club.lat, club.lng],
+      imageUrl: img,
+      category: cat,
+      categoryName: cat.name,
+      rating,
+      reviewsCount: reviews.length,
+      reviews,
+      distanceKm
+    }
   }
 
   const decorateChild = (c) => {
@@ -262,30 +394,40 @@ export function createMockApiHandler(options = {}) {
     const q = (p.get('q') || p.get('search') || '').trim().toLowerCase()
     const city = (p.get('city') || '').trim()
     const price = (p.get('price') || p.get('priceType') || '').toLowerCase()
-    const isFreeP = p.get('isFree')
-    const age = p.get('age') ? Number(p.get('age')) : null
+    const isFreeP = (p.get('isFree') || '').toLowerCase()
+    const ageRaw = p.get('age')
+    const age = ageRaw && !Number.isNaN(Number(ageRaw)) && Number(ageRaw) > 0 ? Number(ageRaw) : null
     const gender = (p.get('gender') || '').toUpperCase()
-    const catId = p.get('categoryId') ? Number(p.get('categoryId')) : null
+    const catRaw = p.get('categoryId')
+    const catId = catRaw && !Number.isNaN(Number(catRaw)) && Number(catRaw) > 0 ? Number(catRaw) : null
     const day = (p.get('day') || p.get('dayOfWeek') || '').trim()
     const tod = (p.get('timeOfDay') || '').trim().toLowerCase()
-    const lat = p.get('lat') ? Number(p.get('lat')) : null
-    const lng = p.get('lng') ? Number(p.get('lng')) : null
+    const lat = p.get('lat') && !Number.isNaN(Number(p.get('lat'))) ? Number(p.get('lat')) : null
+    const lng = p.get('lng') && !Number.isNaN(Number(p.get('lng'))) ? Number(p.get('lng')) : null
     const sort = (p.get('sort') || '').toLowerCase()
     const cm = flatCategories()
 
     let list = state.clubs.map((c) => decorateClub(c, lat, lng))
-    if (city && city !== 'Все города' && city.toLowerCase() !== 'all') list = list.filter((c) => c.city.toLowerCase() === city.toLowerCase())
-    if (q) list = list.filter((c) => [c.title, c.description, c.address, c.venueName, c.city, c.category?.name, c.tag].filter(Boolean).join(' ').toLowerCase().includes(q))
+    if (city && !['все города', 'все', 'all', 'любой'].includes(city.toLowerCase())) {
+      list = list.filter((c) => c.city.toLowerCase() === city.toLowerCase())
+    }
+    if (q) {
+      list = list.filter((c) => [c.title, c.description, c.address, c.venueName, c.city, c.category?.name, c.tag].filter(Boolean).join(' ').toLowerCase().includes(q))
+    }
     if (price === 'free' || isFreeP === 'true') list = list.filter((c) => c.isFree)
     else if (price === 'paid' || isFreeP === 'false') list = list.filter((c) => !c.isFree)
-    if (age !== null && !Number.isNaN(age)) list = list.filter((c) => c.ageMin <= age && c.ageMax >= age)
+    if (age !== null) list = list.filter((c) => c.ageMin <= age && c.ageMax >= age)
     if (gender === 'MALE' || gender === 'FEMALE') list = list.filter((c) => c.genderAllowed === 'ANY' || c.genderAllowed === gender)
-    if (catId) list = list.filter((c) => c.categoryId === catId || cm.get(c.categoryId)?.parentId === catId)
-    if (day) list = list.filter((c) => (c.groups || []).some((g) => (g.schedules || []).some((s) => (s.daysOfWeek || []).includes(day))))
-    if (tod) list = list.filter((c) => (c.groups || []).some((g) => (g.schedules || []).some((s) => {
-      const h = Number(String(s.startTime || '12:00').split(':')[0])
-      return tod === 'morning' ? h < 12 : (tod === 'evening' ? h >= 17 : h >= 12 && h < 17)
-    })))
+    if (catId !== null) list = list.filter((c) => c.categoryId === catId || cm.get(c.categoryId)?.parentId === catId)
+    if (day && !['all', 'any', 'любой'].includes(day.toLowerCase())) {
+      list = list.filter((c) => (c.groups || []).some((g) => (g.schedules || []).some((s) => (s.daysOfWeek || []).includes(day))))
+    }
+    if (tod && !['all', 'any', 'любое'].includes(tod)) {
+      list = list.filter((c) => (c.groups || []).some((g) => (g.schedules || []).some((s) => {
+        const h = Number(String(s.startTime || '12:00').split(':')[0])
+        return tod === 'morning' ? h < 12 : (tod === 'evening' ? h >= 17 : h >= 12 && h < 17)
+      })))
+    }
     if ((sort === 'distance' || sort === 'nearby' || p.get('nearby') === 'true') && lat !== null && lng !== null) list.sort((a, b) => (a.distanceKm ?? 9999) - (b.distanceKm ?? 9999))
     else if (sort === 'price_asc') list.sort((a, b) => (a.priceAmount ?? 0) - (b.priceAmount ?? 0))
     else if (sort === 'price_desc') list.sort((a, b) => (b.priceAmount ?? 0) - (a.priceAmount ?? 0))
@@ -341,8 +483,11 @@ export function createMockApiHandler(options = {}) {
       state.currentUserId = null; save(); return { status: 200, body: { ok: true } }
     }
 
-    // CLUBS & MAP & REVIEWS & RECOMMENDATIONS (единый источник цен)
-    if (method === 'GET' && (path === '/api/clubs' || path === '/api/clubs/map')) { const clubs = filterClubs(p); return { status: 200, body: { clubs, total: clubs.length } } }
+    // CLUBS & MAP (совместимый ответ: clubs + points + markers + items)
+    if (method === 'GET' && (path === '/api/clubs' || path === '/api/clubs/map')) {
+      const clubs = filterClubs(p)
+      return { status: 200, body: { clubs, points: clubs, markers: clubs, items: clubs, total: clubs.length } }
+    }
     const revM = path.match(/^\/api\/clubs\/(\d+)\/reviews$/)
     if (method === 'POST' && revM) {
       const auth = requireAuth(); if (auth.error) return auth.error
@@ -396,19 +541,10 @@ export function createMockApiHandler(options = {}) {
       child.wishlistIds = Array.isArray(child.wishlistIds) ? child.wishlistIds : []
       const idx = child.wishlistIds.indexOf(clubId)
       let savedInWishlist = false
-      if (idx >= 0) {
-        child.wishlistIds.splice(idx, 1)
-      } else {
-        child.wishlistIds.push(clubId)
-        savedInWishlist = true
-        state.notifications.unshift({
-          id: state.nextId++,
-          userId: auth.user.id,
-          title: `Выбор ребёнка: ${child.name}`,
-          message: `${child.name} отметил(а) понравившийся кружок «${club.title}».`,
-          isRead: false,
-          createdAt: new Date().toISOString()
-        })
+      if (idx >= 0) child.wishlistIds.splice(idx, 1)
+      else {
+        child.wishlistIds.push(clubId); savedInWishlist = true
+        state.notifications.unshift({ id: state.nextId++, userId: auth.user.id, title: `Выбор ребёнка: ${child.name}`, message: `${child.name} отметил(а) понравившийся кружок «${club.title}».`, isRead: false, createdAt: new Date().toISOString() })
       }
       writeAudit('CHILD_WISHLIST', `Child#${child.id}`, `${child.name}: ${savedInWishlist ? 'добавлен' : 'убран'} кружок #${clubId}`, 'INFO', auth.user)
       save()
@@ -440,13 +576,12 @@ export function createMockApiHandler(options = {}) {
       save(); return { status: 200, body: { isFavorite: isFav, favoriteIds: auth.user.favoriteIds } }
     }
 
-    // ENROLLMENTS & NOTIFICATIONS (педагог видит заявки только по СВОИМ кружкам)
+    // ENROLLMENTS & NOTIFICATIONS
     if (method === 'GET' && path === '/api/enrollments') {
       const auth = requireAuth(); if (auth.error) return auth.error
       let rows = state.enrollments
-      if (auth.user.role === 'PARENT') {
-        rows = state.enrollments.filter((e) => e.userId === auth.user.id)
-      } else if (auth.user.role === 'ORGANIZER') {
+      if (auth.user.role === 'PARENT') rows = state.enrollments.filter((e) => e.userId === auth.user.id)
+      else if (auth.user.role === 'ORGANIZER') {
         const myClubIds = new Set(state.clubs.filter((c) => c.organizerId === auth.user.id).map((c) => c.id))
         rows = state.enrollments.filter((e) => myClubIds.has(e.clubId))
       }
@@ -496,7 +631,7 @@ export function createMockApiHandler(options = {}) {
     const nM = path.match(/^\/api\/notifications\/(\d+)\/read$/)
     if (method === 'PATCH' && nM) { const n = state.notifications.find((x) => x.id === Number(nM[1])); if (n) { n.isRead = true; save() } return { status: 200, body: { ok: true } } }
 
-    // ORGANIZER CRUD (педагог видит и редактирует только СВОИ кружки; ADMIN — все)
+    // ORGANIZER CRUD (педагог видит только СВОИ кружки; ADMIN — все)
     if (method === 'GET' && path === '/api/organizer/clubs') {
       const auth = requireRole(['ORGANIZER', 'ADMIN']); if (auth.error) return auth.error
       const owned = auth.user.role === 'ADMIN' ? state.clubs : state.clubs.filter((c) => c.organizerId === auth.user.id)
@@ -514,9 +649,7 @@ export function createMockApiHandler(options = {}) {
     if (orgM) {
       const auth = requireRole(['ORGANIZER', 'ADMIN']); if (auth.error) return auth.error
       const idx = state.clubs.findIndex((c) => c.id === Number(orgM[1])); if (idx === -1) return { status: 404, body: { statusMessage: 'Кружок не найден' } }
-      if (auth.user.role === 'ORGANIZER' && state.clubs[idx].organizerId !== auth.user.id) {
-        return { status: 403, body: { statusMessage: 'Нельзя изменять чужой кружок' } }
-      }
+      if (auth.user.role === 'ORGANIZER' && state.clubs[idx].organizerId !== auth.user.id) return { status: 403, body: { statusMessage: 'Нельзя изменять чужой кружок' } }
       if (method === 'PATCH') {
         const err = validateClubInput(body, true); if (err) return { status: 400, body: { statusMessage: err } }
         const cur = state.clubs[idx]
@@ -528,7 +661,7 @@ export function createMockApiHandler(options = {}) {
       if (method === 'DELETE') { const r = state.clubs.splice(idx, 1)[0]; writeAudit('CLUB_DELETE', `Club#${r.id}`, `Удалён кружок «${r.title}»`, 'WARN', auth.user); save(); return { status: 200, body: { ok: true } } }
     }
 
-    // ADMIN: USERS, CATEGORIES, AUDIT LOGS, REPORTS, BACKUP & RESTORE
+    // ADMIN
     if (method === 'GET' && path === '/api/admin/users') {
       const auth = requireRole(['ADMIN']); if (auth.error) return auth.error
       return { status: 200, body: { users: state.users.map(({ password, ...safe }) => ({ ...safe, isActive: safe.isActive !== false, childrenCount: state.children.filter((c) => c.userId === safe.id).length, enrollmentsCount: state.enrollments.filter((e) => e.userId === safe.id).length })) } }
@@ -552,7 +685,6 @@ export function createMockApiHandler(options = {}) {
         return { status: 200, body: { ok: true } }
       }
     }
-
     if (method === 'GET' && path === '/api/admin/categories') {
       const auth = requireRole(['ADMIN']); if (auth.error) return auth.error
       return { status: 200, body: { categories: Array.from(flatCategories().values()), tree: state.categories } }
@@ -593,7 +725,6 @@ export function createMockApiHandler(options = {}) {
         return { status: 200, body: { ok: true } }
       }
     }
-
     if (method === 'GET' && path === '/api/admin/audit-logs') {
       const auth = requireRole(['ADMIN']); if (auth.error) return auth.error
       const act = (p.get('action') || '').trim().toUpperCase(), q = (p.get('q') || '').trim().toLowerCase()
@@ -602,7 +733,6 @@ export function createMockApiHandler(options = {}) {
       if (q) logs = logs.filter((l) => [l.action, l.entity, l.actorEmail, l.details].join(' ').toLowerCase().includes(q))
       return { status: 200, body: { logs } }
     }
-
     if (method === 'GET' && path === '/api/admin/reports') {
       const auth = requireRole(['ADMIN', 'ORGANIZER']); if (auth.error) return auth.error
       const scopedClubs = auth.user.role === 'ADMIN' ? state.clubs : state.clubs.filter((c) => c.organizerId === auth.user.id)
@@ -622,13 +752,11 @@ export function createMockApiHandler(options = {}) {
       })
       return { status: 200, body: { summary: { generatedAt: new Date().toISOString(), totalUsers: state.users.length, totalClubs: scopedClubs.length, totalChildren: state.children.length, totalEnrollments: scopedEnr.length, pendingEnrollments: scopedEnr.filter((e) => e.status === 'PENDING').length, approvedEnrollments: scopedEnr.filter((e) => e.status === 'APPROVED').length, rejectedEnrollments: scopedEnr.filter((e) => e.status === 'REJECTED').length, totalCapacity, totalEnrolled, avgFillPercent: totalCapacity ? Math.round((totalEnrolled / totalCapacity) * 100) : 0 }, clubsReport, enrollmentsReport } }
     }
-
     if (method === 'GET' && path === '/api/admin/backup') {
       const auth = requireRole(['ADMIN']); if (auth.error) return auth.error
       writeAudit('BACKUP_CREATE', 'Database', `Экспорт БД (${state.clubs.length} кружков, ${state.users.length} пользователей)`, 'INFO', auth.user); save()
       return { status: 200, body: { version: '1.0', app: 'KidsConnect', exportedAt: new Date().toISOString(), data: JSON.parse(JSON.stringify(state)) } }
     }
-
     if (method === 'POST' && path === '/api/admin/restore') {
       const auth = requireRole(['ADMIN']); if (auth.error) return auth.error
       const payload = body?.data
