@@ -8,7 +8,8 @@
                     "preview":  "nuxt preview",
                     "postinstall":  "nuxt prepare",
                     "mock:api":  "node mock-backend.mjs",
-                    "generate":  "nuxt generate"
+                    "generate":  "nuxt generate",
+                    "test":  "node --test tests/kidsconnect.test.mjs"
                 },
     "dependencies":  {
                          "@pinia/nuxt":  "^0.11.0",
