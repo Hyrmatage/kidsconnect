@@ -1,72 +1,122 @@
-# KidsConnect — Интегратор детских кружков
+# KidsConnect — Информационная система подбора и онлайн-записи в детские кружки
 
-Веб-приложение для поиска детских кружков и секций, просмотра на интерактивной Яндекс.Карте, персональных рекомендаций и онлайн-записи с разграничением ролей (Родитель / Педагог).
+Веб-приложение (интегратор детских кружков и секций) с поиском и фильтрацией, интерактивной картой, персональными рекомендациями, онлайн-записью, панелью администратора, формированием отчётности и модульным тестированием.
+
+- **Живая демо-версия (GitHub Pages):** https://lans227pri-design.github.io/kidsconnect/
+- **Репозиторий:** https://github.com/lans227pri-design/kidsconnect
+
+---
+
+## Основной функционал
+
+- **База данных и целостность данных:** реляционная БД PostgreSQL (11 нормализованных таблиц), Prisma ORM, внешние ключи, миграции и транзакции (`prisma.$transaction`) с контролем заполняемости групп.
+- **Полный цикл CRUD через интерфейс:** управление профилями детей (у родителя), кружками, группами и расписанием (у педагога), справочником категорий и пользователями (у администратора).
+- **Поиск, фильтрация и сортировка:** текстовый поиск, фильтры по городу, категориям, возрасту, полу, стоимости, дням недели и времени суток, сортировка по цене/рейтингу/расстоянию и отображение на Яндекс.Карте.
+- **Отчётность и экспорт:** аналитическая сводка по кружкам и реестр заявок в `/admin` с выгрузкой в **Excel (CSV)**, **Word (.doc)** и **PDF (печатная форма)**.
+- **Ролевая модель (RBAC) и панель администратора:** 3 роли (`PARENT`, `ORGANIZER`, `ADMIN`) с серверной проверкой прав и отдельной панелью управления (`/admin`).
+- **Информационная безопасность и ФЗ-152:** хэширование паролей (`bcryptjs` с солью), JWT-авторизация, хранение секретов в `.env` (без хардкода в коде), обязательное согласие на обработку ПДн при регистрации.
+- **Валидация и обработка ошибок:** клиентская и серверная проверка входных данных (`Zod`) с понятными уведомлениями об ошибках (`400`, `401`, `403`, `404`, `409`).
+- **Журналирование (аудит):** фиксация входов, отказов доступа, CRUD-операций и бэкапов (`logs/audit.log` + вкладка «Журнал аудита» в `/admin`).
+- **Резервное копирование и восстановление:** экспорт/импорт JSON-снимка БД в `/admin` и скрипты для PostgreSQL (`backup-db.bat` / `restore-db.bat` на базе `pg_dump` и `psql`).
+- **Автономный режим и автодеплой:** встроенный Mock API fallback для запуска фронтенда без PostgreSQL и автоматическая публикация на GitHub Pages через GitHub Actions.
+
+---
+
+## Технологический стек
+
+| Слой | Технологии |
+| :--- | :--- |
+| **Frontend** | Nuxt 4, Vue 3 (Composition API), TypeScript, Pinia, CSS3, Яндекс.Карты JS API |
+| **Backend** | Node.js 20, Nitro (REST API), TypeScript, Zod, bcryptjs, JWT |
+| **База данных** | PostgreSQL, Prisma ORM |
+| **Тестирование и CI/CD** | Node.js Test Runner (`npm test` — 15 модульных тестов), GitHub Actions, GitHub Pages |
+
+---
 
 ## Структура репозитория
-- `kidsconnect-backend/` — серверная часть (Nitro REST API, TypeScript, PostgreSQL, Prisma, Яндекс Геокодер)
-- `kidsconnect-frontend/` — клиентская часть (Vue 3, Nuxt 4, Pinia, Яндекс.Карты JS API 2.1)
 
-## Быстрый запуск
-
-Перед запуском установите **Node.js (v20+)** и **PostgreSQL**, затем создайте в PostgreSQL пустую базу данных с названием `kidsconnect`.
-
-### 1. Настройка Backend (`kidsconnect-backend`)
-
-1. В папке `kidsconnect-backend/` скопируйте `.env.example` и переименуйте копию в `.env`.
-2. Откройте `.env` и подставьте свои значения:
-
-```env
-DATABASE_URL="postgresql://postgres:ВАШ_ПАРОЛЬ@127.0.0.1:5432/kidsconnect?schema=public"
-JWT_SECRET="kidsconnect-secret-2026"
-YANDEX_GEOCODER_API_KEY="ваш-ключ-яндекс-геокодера"
+```text
+kidsconnect/
+├── .github/workflows/deploy-pages.yml   # Автосборка и деплой на GitHub Pages
+├── kidsconnect-frontend/                # Клиентская часть (Nuxt 4)
+│   ├── app/pages/admin.vue              # Панель администратора, отчёты, аудит, бэкап
+│   ├── app/utils/exportReports.ts       # Экспорт в Excel/CSV, Word, PDF
+│   ├── app/utils/mockApiEngine.mjs      # Резервный Mock API
+│   ├── mock-backend.mjs                 # Автономный тестовый сервер без БД (порт 4000)
+│   └── tests/kidsconnect.test.mjs       # 15 модульных тестов (RBAC, граничные значения, CRUD)
+└── kidsconnect-backend/                 # Серверная часть (Nitro + PostgreSQL + Prisma)
+    ├── prisma/                          # Схема БД (11 таблиц), миграции и seed
+    ├── server/                          # REST API, CORS, аудит, транзакции
+    ├── backup-db.bat                    # Резервное копирование PostgreSQL (pg_dump)
+    └── restore-db.bat                   # Восстановление PostgreSQL (psql)
 ```
 
-**Что менять:**
-- `ВАШ_ПАРОЛЬ` — пароль от вашего PostgreSQL (и `postgres`, если логин другой).
-- `JWT_SECRET` — любая случайная строка для подписи токенов.
-- `YANDEX_GEOCODER_API_KEY` — ключ Яндекс Геокодера *(необязательно для первого запуска: координаты для 42 кружков уже есть в базе)*.
+---
 
-### 2. Настройка Frontend (`kidsconnect-frontend`)
+## Запуск проекта
 
-1. В папке `kidsconnect-frontend/` скопируйте `.env.example` и переименуйте копию в `.env`.
-2. Откройте `.env` и подставьте свои значения:
+### Вариант 1. Быстрый автономный запуск (без PostgreSQL)
 
-```env
-NUXT_BACKEND_URL="http://localhost:4000"
-NUXT_PUBLIC_YANDEX_MAPS_API_KEY="ваш-ключ-яндекс-карт"
-```
+Фронтенд автоматически переключается на встроенный Mock API, если бэкенд на порту `4000` не запущен:
 
-**Что менять:**
-- `NUXT_BACKEND_URL` — менять не нужно, если Backend запущен локально.
-- `NUXT_PUBLIC_YANDEX_MAPS_API_KEY` — ключ Яндекс.Карт JS API 2.1 (для работы карты `/map`).
-
-### 3. Запуск
-
-**Вариант А — автозапуск на Windows:**
-1. Запустите `kidsconnect-backend\start-backend.bat` — скрипт установит зависимости, создаст таблицы, загрузит 42 кружка и запустит API на `http://localhost:4000`.
-2. Не закрывая первое окно, запустите `kidsconnect-frontend\start-frontend.bat` — сайт откроется на `http://localhost:3000`.
-
-**Вариант Б — вручную через два терминала:**
-
-*Терминал 1 (Backend, порт `4000`):*
-```bash
-cd kidsconnect-backend
-npm install
-npx prisma generate
-npx prisma db push
-npm run db:seed
-npm run dev
-```
-
-*Терминал 2 (Frontend, порт `3000`):*
 ```bash
 cd kidsconnect-frontend
 npm install
 npm run dev
 ```
 
-После запуска откройте в браузере `http://localhost:3000`.
+Приложение откроется по адресу `http://localhost:3000/`.
 
-## Демо-аккаунты (пароль `123456`)
-- **Родитель:** `parent@kidsconnect.ru`
-- **Педагог / руководитель:** `coach@kidsconnect.ru`
+### Вариант 2. С минимальным тестовым бэкендом (без PostgreSQL)
+
+1. В первом терминале запустите тестовый сервер на порту `4000`:
+   ```bash
+   cd kidsconnect-frontend
+   npm install
+   npm run mock:api
+   ```
+2. Во втором терминале запустите фронтенд:
+   ```bash
+   cd kidsconnect-frontend
+   npm run dev
+   ```
+
+### Вариант 3. Полный стек (PostgreSQL + Prisma + Nitro + Nuxt 4)
+
+1. Настройте `kidsconnect-backend/.env` на основе `.env.example` (укажите `DATABASE_URL` и `JWT_SECRET`).
+2. Запустите серверную часть:
+   ```bash
+   cd kidsconnect-backend
+   npm install
+   npx prisma migrate dev
+   npm run dev
+   ```
+3. В отдельном терминале запустите клиентскую часть:
+   ```bash
+   cd kidsconnect-frontend
+   npm install
+   npm run dev
+   ```
+
+---
+
+## Тестирование и резервное копирование
+
+- **Запуск 15 модульных тестов** (граничные значения, валидация, RBAC, CRUD, аудит, отчёты, бэкап/восстановление):
+  ```bash
+  cd kidsconnect-frontend
+  npm test
+  ```
+- **Резервное копирование PostgreSQL:** выполните `kidsconnect-backend\backup-db.bat` (создаёт SQL-дамп в `backups/`), восстановление — `kidsconnect-backend\restore-db.bat backups\<файл>.sql`. Также доступен JSON-бэкап/восстановление в веб-интерфейсе `/admin`.
+
+---
+
+## Тестовые учётные записи
+
+Пароль для всех демонстрационных аккаунтов: **`123456`**
+
+| Роль | Email | Доступные разделы |
+| :--- | :--- | :--- |
+| **Родитель (`PARENT`)** | `parent@kidsconnect.ru` | Каталог, карта, рекомендации, профили детей, заявки, отзывы, избранное |
+| **Педагог (`ORGANIZER`)** | `coach@kidsconnect.ru` | Управление кружками, группами и расписанием, обработка заявок, отчёты |
+| **Администратор (`ADMIN`)** | `admin@kidsconnect.ru` | Панель `/admin`: отчёты (Excel/Word/PDF), пользователи, категории, аудит, бэкап БД |
