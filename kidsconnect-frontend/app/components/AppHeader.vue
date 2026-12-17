@@ -12,13 +12,14 @@
         <NuxtLink to="/recommendations" class="kc-nav-link" :class="{ active: route.path === '/recommendations' }">
           Рекомендации
         </NuxtLink>
+      <NuxtLink to="/kids" class="kc-nav-link">Ребёнку</NuxtLink>
       </nav>
 
       <div class="kc-header-actions">
         <!-- Выбор города и геолокация -->
         <div class="kc-city-wrap">
           <button type="button" class="kc-city-btn" @click="toggleCityMenu">
-            <span>📍 {{ location.cityLabel }}</span>
+            <span><AppIcon name="map-pin" :size="15" /> {{ location.cityLabel }}</span>
             <span class="caret">▾</span>
           </button>
 
@@ -34,7 +35,7 @@
               :disabled="location.detecting"
               @click="onDetectLocation"
             >
-              {{ location.detecting ? 'Определяем...' : '🎯 Определить моё местоположение' }}
+              {{ location.detecting ? 'Определяем...' : '<AppIcon name="target" :size="15" /> Определить моё местоположение' }}
             </button>
 
             <div v-if="location.geoError" class="kc-geo-err">{{ location.geoError }}</div>
@@ -132,11 +133,12 @@
 
     <div v-if="mobileMenu" class="kc-mobile-nav">
       <button type="button" class="kc-mobile-geo" @click="onDetectLocation">
-        🎯 {{ location.detecting ? 'Определяем город...' : `Мой город: ${location.cityLabel} (определить)` }}
+        <AppIcon name="target" :size="15" /> {{ location.detecting ? 'Определяем город...' : `Мой город: ${location.cityLabel} (определить)` }}
       </button>
       <NuxtLink to="/" class="kc-mobile-link" @click="mobileMenu = false">Каталог кружков</NuxtLink>
       <NuxtLink to="/map" class="kc-mobile-link" @click="mobileMenu = false">Яндекс.Карта кружков</NuxtLink>
       <NuxtLink to="/recommendations" class="kc-mobile-link" @click="mobileMenu = false">Персональные рекомендации</NuxtLink>
+      <NuxtLink to="/kids" class="kc-mobile-link" @click="mobileMenu = false">Ребёнку</NuxtLink>
       <NuxtLink to="/admin" class="kc-mobile-link" @click="mobileMenu = false">Админ / Отчёты</NuxtLink>
       <NuxtLink v-if="auth.isLoggedIn" to="/cabinet" class="kc-mobile-link" @click="mobileMenu = false">Личный кабинет</NuxtLink>
       <NuxtLink v-else to="/login" class="kc-mobile-link" @click="mobileMenu = false">Войти / Регистрация</NuxtLink>

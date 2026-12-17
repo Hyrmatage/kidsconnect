@@ -37,30 +37,30 @@
             :title="localFav ? 'Убрать из избранного' : 'В избранное'"
             @click="toggleFav"
           >
-            {{ localFav ? '♥' : '♡' }}
+            {{ localFav ? '♥' : '<AppIcon name="heart" :size="15" />' }}
           </button>
         </div>
       </div>
 
       <div class="club-meta">
         <div class="meta-row">
-          <span class="meta-ico">👤</span>
+          <span class="meta-ico"><AppIcon name="user" :size="15" /></span>
           <span>{{ club.ageMin }}–{{ club.ageMax }} лет</span>
-          <span v-if="club.avgRating" class="meta-rating">★ {{ club.avgRating }} ({{ club.reviewsCount }})</span>
+          <span v-if="club.avgRating" class="meta-rating"><AppIcon name="star" :size="15" :filled="true" /> {{ club.avgRating }} ({{ club.reviewsCount }})</span>
         </div>
         <div class="meta-row">
-          <span class="meta-ico">🧭</span>
+          <span class="meta-ico"><AppIcon name="map" :size="15" /></span>
           <span>{{ club.address }}</span>
         </div>
         <div class="meta-row">
-          <span class="meta-ico">📍</span>
+          <span class="meta-ico"><AppIcon name="map-pin" :size="15" /></span>
           <span>{{ club.venueName }}</span>
         </div>
       </div>
 
       <div class="club-bottom">
         <div class="club-schedule">
-          <span class="meta-ico">🕒</span>
+          <span class="meta-ico"><AppIcon name="clock" :size="15" /></span>
           <span class="days-text">{{ daysLabel }}</span>
           <div class="slots-list">
             <span v-for="(slot, idx) in slotsList" :key="idx" class="kc-badge kc-badge-slot">

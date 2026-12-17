@@ -61,11 +61,11 @@
 
               <div class="enr-meta">
                 <div v-if="enr.schedule">
-                  🕒 {{ enr.schedule.daysOfWeek.join(', ') }} • {{ enr.schedule.startTime }}–{{ enr.schedule.endTime }}
+                  <AppIcon name="clock" :size="15" /> {{ enr.schedule.daysOfWeek.join(', ') }} • {{ enr.schedule.startTime }}–{{ enr.schedule.endTime }}
                 </div>
-                <div>📍 {{ enr.group.club.venueName }} — {{ enr.group.club.address }}</div>
+                <div><AppIcon name="map-pin" :size="15" /> {{ enr.group.club.venueName }} — {{ enr.group.club.address }}</div>
                 <div v-if="auth.isOrganizer">
-                  👤 Родитель: {{ enr.user.fullName }} • 📞 {{ enr.parentPhone }}
+                  <AppIcon name="user" :size="15" /> Родитель: {{ enr.user.fullName }} • 📞 {{ enr.parentPhone }}
                 </div>
                 <div v-if="enr.comment">💬 Комментарий: {{ enr.comment }}</div>
                 <div v-if="enr.rejectionReason" class="reject-reason">
@@ -184,7 +184,7 @@
             <h2>Избранные кружки</h2>
           </div>
           <div v-if="!favorites.length" class="kc-card empty-card">
-            <p>Вы пока не добавили кружки в избранное. Нажмите ♡ на карточке понравившейся секции.</p>
+            <p>Вы пока не добавили кружки в избранное. Нажмите <AppIcon name="heart" :size="15" /> на карточке понравившейся секции.</p>
           </div>
           <div v-else class="cards-col">
             <ClubCard v-for="club in favorites" :key="club.id" :club="club" />
@@ -224,7 +224,7 @@
               </div>
 
               <div v-for="g in club.groups" :key="g.id" class="enr-meta">
-                <div>👥 {{ g.title }} — занято {{ g.enrolledCount }} из {{ g.capacity }} мест ({{ g.coachName }})</div>
+                <div><AppIcon name="users" :size="15" /> {{ g.title }} — занято {{ g.enrolledCount }} из {{ g.capacity }} мест ({{ g.coachName }})</div>
               </div>
 
               <div class="enr-actions">

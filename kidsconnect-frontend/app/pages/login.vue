@@ -14,24 +14,14 @@
           <input v-model="password" type="password" class="kc-input" placeholder="••••••" required />
         </div>
 
-        <div v-if="errorMsg" class="kc-alert-error">{{ errorMsg }}</div>
+        
 
         <button type="submit" class="kc-btn kc-btn-primary full-btn" :disabled="loading">
           {{ loading ? 'Входим...' : 'Войти' }}
         </button>
       </form>
 
-      <div class="demo-box">
-        <strong>Демо-доступы (пароль: 123456):</strong>
-        <div class="demo-btns">
-          <button type="button" class="kc-btn kc-btn-secondary" @click="fillDemo('parent@kidsconnect.ru')">
-            Родитель
-          </button>
-          <button type="button" class="kc-btn kc-btn-secondary" @click="fillDemo('coach@kidsconnect.ru')">
-            Педагог
-          </button>
-        </div>
-      </div>
+      
 
       <p class="auth-foot">
         Нет аккаунта? <NuxtLink to="/register" class="auth-link">Зарегистрироваться</NuxtLink>

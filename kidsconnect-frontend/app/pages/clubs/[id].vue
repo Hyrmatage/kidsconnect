@@ -2,7 +2,7 @@
   <div class="kc-container">
     <div class="detail-nav">
       <button type="button" class="kc-btn kc-btn-secondary" @click="goBack">← Назад</button>
-      <NuxtLink :to="`/map?clubId=${club?.id || ''}`" class="kc-btn kc-btn-secondary">На карте 📍</NuxtLink>
+      <NuxtLink :to="`/map?clubId=${club?.id || ''}`" class="kc-btn kc-btn-secondary">На карте <AppIcon name="map-pin" :size="15" /></NuxtLink>
     </div>
 
     <div v-if="pending" class="kc-card block-pad">Загрузка информации о кружке...</div>
@@ -25,7 +25,7 @@
           <div class="hero-top">
             <div class="hero-badges">
               <span class="kc-badge kc-badge-outline">
-                {{ club.enrollmentOpen ? 'Набор открыт (демо-запись)' : 'Справочная карточка • запись в организации' }}
+                {{ club.enrollmentOpen ? 'Набор открыт (онлайн-запись)' : 'Справочная карточка • запись в организации' }}
               </span>
               <span v-if="club.firstFree" class="kc-badge kc-badge-outline">Первое бесплатно</span>
             </div>
@@ -33,9 +33,9 @@
           </div>
 
           <div class="hero-meta">
-            <div>👤 {{ club.ageMin }}–{{ club.ageMax }} лет ({{ genderLabel }})</div>
-            <div>🧭 {{ club.address }}</div>
-            <div>📍 {{ club.venueName }}</div>
+            <div><AppIcon name="user" :size="15" /> {{ club.ageMin }}–{{ club.ageMax }} лет ({{ genderLabel }})</div>
+            <div><AppIcon name="map" :size="15" /> {{ club.address }}</div>
+            <div><AppIcon name="map-pin" :size="15" /> {{ club.venueName }}</div>
             <div v-if="club.contactPhone || club.contactEmail">
               📞 {{ club.contactPhone || '' }} {{ club.contactEmail ? `• ${club.contactEmail}` : '' }}
             </div>
@@ -43,7 +43,7 @@
 
           <div class="hero-footer">
             <div class="rating-summary">
-              <span v-if="club.avgRating">★ <strong>{{ club.avgRating }}</strong> ({{ club.reviewsCount }} отз.)</span>
+              <span v-if="club.avgRating"><AppIcon name="star" :size="15" :filled="true" /> <strong>{{ club.avgRating }}</strong> ({{ club.reviewsCount }} отз.)</span>
               <span v-else class="muted">Пока нет отзывов</span>
             </div>
 
@@ -54,7 +54,7 @@
                 class="kc-btn kc-btn-secondary"
                 @click="toggleFavorite"
               >
-                {{ isFavorite ? '♥ В избранном' : '♡ В избранное' }}
+                {{ isFavorite ? '♥ В избранном' : '<AppIcon name="heart" :size="15" /> В избранное' }}
               </button>
               <button
   type="button"
@@ -77,14 +77,14 @@
               <h3 class="block-heading">ГРУППЫ</h3>
               <div class="group-title">{{ group.title }}</div>
               <div class="group-meta">🎓 {{ group.coachName }}</div>
-              <div class="group-meta">👥 {{ group.enrolledCount }} из {{ group.capacity }} мест занято</div>
+              <div class="group-meta"><AppIcon name="users" :size="15" /> {{ group.enrolledCount }} из {{ group.capacity }} мест занято</div>
               <div class="group-meta">🗓 {{ group.durationMonths }} месяцев</div>
             </div>
 
             <div class="gs-col">
               <h3 class="block-heading">РАСПИСАНИЕ ЗАНЯТИЙ</h3>
               <div v-for="sched in group.schedules" :key="sched.id" class="sched-row">
-                <span class="sched-days">🕒 {{ sched.daysOfWeek.join(', ') }}</span>
+                <span class="sched-days"><AppIcon name="clock" :size="15" /> {{ sched.daysOfWeek.join(', ') }}</span>
                 <span class="kc-badge kc-badge-slot">{{ sched.startTime }} - {{ sched.endTime }}</span>
               </div>
             </div>
@@ -117,7 +117,7 @@
         <div class="reviews-head">
           <h3 class="block-heading" style="margin: 0">
             ОТЗЫВЫ РОДИТЕЛЕЙ
-            <span v-if="club.avgRating" class="rev-score">★ {{ club.avgRating }} ({{ club.reviewsCount }})</span>
+            <span v-if="club.avgRating" class="rev-score"><AppIcon name="star" :size="15" :filled="true" /> {{ club.avgRating }} ({{ club.reviewsCount }})</span>
           </h3>
           <button
             v-if="auth.isLoggedIn"
@@ -140,7 +140,7 @@
               :class="{ active: s <= reviewRating }"
               @click="reviewRating = s"
             >
-              ★
+              <AppIcon name="star" :size="15" :filled="true" />
             </button>
           </div>
           <textarea v-model="reviewText" class="kc-textarea" placeholder="Поделитесь впечатлениями о педагоге и занятиях..." required />
@@ -158,7 +158,7 @@
           <div v-for="rev in club.reviews" :key="rev.id" class="review-item">
             <div class="review-meta">
               <strong>{{ rev.user.fullName }}</strong>
-              <span class="stars-display">{{ '★'.repeat(rev.rating) }}{{ '☆'.repeat(5 - rev.rating) }}</span>
+              <span class="stars-display">{{ '<AppIcon name="star" :size="15" :filled="true" />'.repeat(rev.rating) }}{{ '☆'.repeat(5 - rev.rating) }}</span>
               <span class="muted">{{ new Date(rev.createdAt).toLocaleDateString('ru-RU') }}</span>
             </div>
             <p class="review-text">{{ rev.text }}</p>

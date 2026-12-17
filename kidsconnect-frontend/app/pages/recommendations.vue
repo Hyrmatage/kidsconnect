@@ -9,7 +9,7 @@
       </div>
       <div class="rec-actions">
         <button type="button" class="kc-btn kc-btn-secondary" :disabled="location.detecting" @click="location.detectLocation()">
-          {{ location.detecting ? 'Определяем...' : '🎯 Учесть мою геопозицию' }}
+          {{ location.detecting ? 'Определяем...' : '<AppIcon name="target" :size="15" /> Учесть мою геопозицию' }}
         </button>
         <NuxtLink v-if="auth.isLoggedIn && !auth.isOrganizer" to="/cabinet?tab=children" class="kc-btn kc-btn-secondary">
           Профили детей

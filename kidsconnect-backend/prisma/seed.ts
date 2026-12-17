@@ -949,7 +949,7 @@ async function main() {
     },
     {
       city: 'Новосибирск',
-      title: 'Python и шахматы — KidsConnect Демо-клуб (демо-запись)',
+      title: 'Клуб «Код и Логика» — Python и шахматы (демо-запись)',
       hashtag: 'Python',
       categoryId: catCoding.id,
       programKey: 'programming',

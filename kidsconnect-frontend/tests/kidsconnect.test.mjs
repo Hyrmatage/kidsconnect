@@ -132,3 +132,28 @@ test('15. Резервное копирование и восстановлен�
   assert.equal(restored.status, 200)
   assert.equal(api('GET', '/api/clubs').body.clubs.length, initialCount)
 })
+
+test('16. Изоляция кружков педагога и единая цена «Лига Роботов» (каталог = карта = 4800)', () => {
+  const api = createMockApiHandler()
+  const cat = api('GET', '/api/clubs').body.clubs.find((c) => c.title.includes('Лига Роботов'))
+  const map = api('GET', '/api/clubs/map').body.clubs.find((c) => c.title.includes('Лига Роботов'))
+  assert.equal(cat.priceAmount, 4800)
+  assert.equal(map.priceAmount, 4800)
+
+  api('POST', '/api/auth/login', { email: 'coach@kidsconnect.ru', password: '123456' })
+  const orgClubs = api('GET', '/api/organizer/clubs').body.clubs
+  const allClubs = api('GET', '/api/clubs').body.clubs
+  assert.ok(orgClubs.length > 0 && orgClubs.length < allClubs.length)
+  assert.ok(orgClubs.every((c) => c.organizerId === 2))
+})
+
+test('17. Режим ребёнка: сохранение «Хочу сюда» и уведомление родителю', () => {
+  const api = createMockApiHandler()
+  api('POST', '/api/auth/login', { email: 'parent@kidsconnect.ru', password: '123456' })
+  const res = api('POST', '/api/children/1/wishlist/toggle', { clubId: 2 })
+  assert.equal(res.status, 200)
+  assert.equal(res.body.saved, true)
+  assert.ok(res.body.wishlistIds.includes(2))
+  const notifs = api('GET', '/api/notifications').body.notifications
+  assert.ok(notifs.some((n) => n.title.includes('Выбор ребёнка')))
+})

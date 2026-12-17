@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'kidsconnect_mock_db_v2'
+const STORAGE_KEY = 'kidsconnect_mock_db_v3'
 const CITY_COORDS = {
   'Новосибирск': { lat: 55.0302, lng: 82.9204 },
   'Иркутск': { lat: 52.2869, lng: 104.3050 },
@@ -44,8 +44,8 @@ function buildInitialState() {
     ],
     clubs: [
       {
-        id: 1, title: 'Python и шахматы — KidsConnect Демо-клуб', tag: 'Python', categoryId: 202,
-        city: 'Новосибирск', venueName: 'Класс «Код и Логика»', address: 'г. Новосибирск, Красный пр., 72',
+        id: 1, organizerId: 2, title: 'Клуб «Код и Логика» — Python и шахматы', tag: 'Python', categoryId: 202,
+        city: 'Новосибирск', venueName: 'Учебный класс «Код и Логика»', address: 'г. Новосибирск, Красный пр., 72',
         lat: 55.0415, lng: 82.9178, phone: '+7 (383) 200-11-22', email: 'coach@kidsconnect.ru',
         ageMin: 8, ageMax: 17, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 4500, priceUnit: 'месяц',
         enrollmentOpen: true, imagePath: 'images/clubs/programming.svg',
@@ -57,7 +57,7 @@ function buildInitialState() {
         reviews: [{ id: 1, userId: 1, authorName: 'Смирнова Анна', rating: 5, text: 'Сын уже написал первую игру на Python!', createdAt: '2026-11-12T10:00:00.000Z' }]
       },
       {
-        id: 2, title: 'Дворец творчества «Юниор»', tag: 'Юниор', categoryId: 3,
+        id: 2, organizerId: 10, title: 'Дворец творчества «Юниор»', tag: 'Юниор', categoryId: 3,
         city: 'Новосибирск', venueName: 'ДТД УМ «Юниор»', address: 'г. Новосибирск, ул. Кирова, 44/1',
         lat: 55.0189, lng: 82.9379, phone: '+7 (383) 217-91-41', email: 'info@kidsconnect.ru',
         ageMin: 6, ageMax: 18, genderAllowed: 'ANY', isFree: true, firstFree: false, priceAmount: 0, priceUnit: 'месяц',
@@ -70,9 +70,9 @@ function buildInitialState() {
         reviews: [{ id: 2, userId: 1, authorName: 'Елена О.', rating: 5, text: 'Много бесплатных секций.', createdAt: '2026-11-18T12:00:00.000Z' }]
       },
       {
-        id: 3, title: 'Школа робототехники «Лига Роботов»', tag: 'Роботы', categoryId: 201,
+        id: 3, organizerId: 2, title: 'Школа робототехники «Лига Роботов»', tag: 'Роботы', categoryId: 201,
         city: 'Новосибирск', venueName: 'Лига Роботов', address: 'г. Новосибирск, ул. Немировича-Данченко, 142',
-        lat: 54.9917, lng: 82.9059, phone: '+7 (383) 280-45-90', email: 'robotics@kidsconnect.ru',
+        lat: 54.9917, lng: 82.9059, phone: '+7 (383) 280-45-90', email: 'coach@kidsconnect.ru',
         ageMin: 6, ageMax: 16, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 4800, priceUnit: 'месяц',
         enrollmentOpen: true, imagePath: 'images/clubs/robotics.svg',
         description: 'Конструирование и программирование роботов на LEGO Education и Arduino.',
@@ -83,7 +83,7 @@ function buildInitialState() {
         reviews: []
       },
       {
-        id: 4, title: 'Бассейн «Нептун» — Секция плавания', tag: 'Плавание', categoryId: 402,
+        id: 4, organizerId: 11, title: 'Бассейн «Нептун» — Секция плавания', tag: 'Плавание', categoryId: 402,
         city: 'Новосибирск', venueName: 'СК «Нептун»', address: 'г. Новосибирск, ул. Б. Хмельницкого, 25',
         lat: 55.0748, lng: 82.9482, phone: '+7 (383) 276-33-15', email: 'swim@kidsconnect.ru',
         ageMin: 6, ageMax: 17, genderAllowed: 'ANY', isFree: false, firstFree: false, priceAmount: 4400, priceUnit: '8 занятий',
@@ -96,9 +96,9 @@ function buildInitialState() {
         reviews: []
       },
       {
-        id: 5, title: 'Секция дзюдо (СК «Вымпел»)', tag: 'Дзюдо', categoryId: 401,
+        id: 5, organizerId: 2, title: 'Секция дзюдо (СК «Вымпел»)', tag: 'Дзюдо', categoryId: 401,
         city: 'Иркутск', venueName: 'СК «Вымпел»', address: 'г. Иркутск, ул. Ленина, 18',
-        lat: 52.2855, lng: 104.2810, phone: '+7 (3952) 55-12-34', email: 'judo@kidsconnect.ru',
+        lat: 52.2855, lng: 104.2810, phone: '+7 (3952) 55-12-34', email: 'coach@kidsconnect.ru',
         ageMin: 7, ageMax: 16, genderAllowed: 'ANY', isFree: true, firstFree: true, priceAmount: 0, priceUnit: 'месяц',
         enrollmentOpen: true, imagePath: 'images/clubs/judo.svg',
         description: 'Дисциплина, безопасная техника падений, ОФП и юношеские разряды.',
@@ -109,7 +109,7 @@ function buildInitialState() {
         reviews: []
       },
       {
-        id: 6, title: 'Студия современной хореографии «Импульс»', tag: 'Танцы', categoryId: 102,
+        id: 6, organizerId: 12, title: 'Студия современной хореографии «Импульс»', tag: 'Танцы', categoryId: 102,
         city: 'Москва', venueName: 'КЦ «Импульс»', address: 'г. Москва, ул. Тверская, 22',
         lat: 55.7652, lng: 37.6048, phone: '+7 (495) 510-22-11', email: 'dance@kidsconnect.ru',
         ageMin: 5, ageMax: 16, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 5500, priceUnit: 'месяц',
@@ -122,7 +122,7 @@ function buildInitialState() {
         reviews: []
       },
       {
-        id: 7, title: 'Шахматная академия «Гроссмейстер»', tag: 'Шахматы', categoryId: 501,
+        id: 7, organizerId: 13, title: 'Шахматная академия «Гроссмейстер»', tag: 'Шахматы', categoryId: 501,
         city: 'Санкт-Петербург', venueName: 'Клуб «Гроссмейстер»', address: 'г. Санкт-Петербург, Невский пр., 88',
         lat: 59.9324, lng: 30.3519, phone: '+7 (812) 401-77-88', email: 'chess@kidsconnect.ru',
         ageMin: 5, ageMax: 16, genderAllowed: 'ANY', isFree: false, firstFree: true, priceAmount: 4200, priceUnit: 'месяц',
@@ -141,20 +141,20 @@ function buildInitialState() {
       { id: 3, email: 'admin@kidsconnect.ru', password: '123456', fullName: 'Администратор ИС KidsConnect', phone: '+7 (383) 200-00-01', role: 'ADMIN', isActive: true, favoriteIds: [], createdAt: '2026-11-01T08:00:00.000Z' }
     ],
     children: [
-      { id: 1, userId: 1, name: 'Артём', birthDate: '2016-05-14', gender: 'MALE', interestIds: [201, 202, 401] },
-      { id: 2, userId: 1, name: 'София', birthDate: '2019-09-20', gender: 'FEMALE', interestIds: [101, 102] }
+      { id: 1, userId: 1, name: 'Артём', birthDate: '2016-05-14', gender: 'MALE', interestIds: [201, 202, 401], wishlistIds: [3] },
+      { id: 2, userId: 1, name: 'София', birthDate: '2019-09-20', gender: 'FEMALE', interestIds: [101, 102], wishlistIds: [6] }
     ],
     enrollments: [
       { id: 1, userId: 1, childId: 1, clubId: 1, groupId: 11, scheduleId: 102, parentPhone: '+7 (999) 123-45-67', comment: 'Опыт в Scratch', status: 'APPROVED', rejectionReason: null, createdAt: '2026-11-20T09:00:00.000Z' },
       { id: 2, userId: 1, childId: 1, clubId: 5, groupId: 15, scheduleId: 106, parentPhone: '+7 (999) 123-45-67', comment: 'На пробное занятие', status: 'PENDING', rejectionReason: null, createdAt: '2026-11-25T14:30:00.000Z' }
     ],
     notifications: [
-      { id: 1, userId: 1, title: 'Заявка одобрена', message: 'Артём зачислен в «Python и шахматы — KidsConnect Демо-клуб».', isRead: false, createdAt: '2026-11-21T11:00:00.000Z' },
-      { id: 2, userId: 2, title: 'Новая заявка', message: 'Поступила заявка для ребёнка Артём в «Секция дзюдо».', isRead: false, createdAt: '2026-11-25T14:31:00.000Z' }
+      { id: 1, userId: 1, title: 'Заявка одобрена', message: 'Артём зачислен в клуб «Код и Логика» — Python и шахматы.', isRead: false, createdAt: '2026-11-21T11:00:00.000Z' },
+      { id: 2, userId: 2, title: 'Новая заявка', message: 'Поступила заявка для ребёнка Артём в «Секция дзюдо (СК «Вымпел»)».', isRead: false, createdAt: '2026-11-25T14:31:00.000Z' }
     ],
     auditLogs: [
       { id: 1, timestamp: '2026-11-20T09:00:05.000Z', level: 'INFO', action: 'ENROLLMENT_CREATE', entity: 'Enrollment#1', actorEmail: 'parent@kidsconnect.ru', actorRole: 'PARENT', details: 'Создана заявка ребёнка Артём в кружок #1' },
-      { id: 2, timestamp: '2026-11-21T11:00:00.000Z', level: 'INFO', action: 'ENROLLMENT_UPDATE', entity: 'Enrollment#1', actorEmail: 'coach@kidsconnect.ru', actorRole: 'ORGANIZER', details: 'Статус заявки #1 изменён на APPROVED (транзакция)' }
+      { id: 2, timestamp: '2026-11-21T11:00:00.000Z', level: 'INFO', action: 'ENROLLMENT_UPDATE', entity: 'Enrollment#1', actorEmail: 'coach@kidsconnect.ru', actorRole: 'ORGANIZER', details: 'Статус заявки #1 изменён на APPROVED' }
     ],
     currentUserId: null,
     nextId: 500
@@ -223,7 +223,15 @@ export function createMockApiHandler(options = {}) {
 
   const decorateChild = (c) => {
     const cm = flatCategories()
-    return { ...c, age: calcAge(c.birthDate), interests: (c.interestIds || []).map((id) => cm.get(id)).filter(Boolean).map((x) => ({ id: x.id, name: x.name })) }
+    const wIds = Array.isArray(c.wishlistIds) ? c.wishlistIds : []
+    const wishlistClubs = state.clubs.filter((cl) => wIds.includes(cl.id)).map((cl) => decorateClub(cl))
+    return {
+      ...c,
+      age: calcAge(c.birthDate),
+      wishlistIds: wIds,
+      wishlistClubs,
+      interests: (c.interestIds || []).map((id) => cm.get(id)).filter(Boolean).map((x) => ({ id: x.id, name: x.name }))
+    }
   }
 
   const buildAuth = (u) => {
@@ -291,7 +299,7 @@ export function createMockApiHandler(options = {}) {
     const path = u.pathname.replace(/\/+$/, '')
     const p = u.searchParams
 
-    if (method === 'GET' && path === '/api/health') return { status: 200, body: { ok: true, mode: 'mock-api' } }
+    if (method === 'GET' && path === '/api/health') return { status: 200, body: { ok: true, mode: 'api' } }
     if (method === 'GET' && path === '/api/cities') {
       const m = new Map(); for (const c of state.clubs) m.set(c.city, (m.get(c.city) || 0) + 1)
       return { status: 200, body: { cities: Array.from(m.entries()).map(([name, count]) => ({ name, city: name, count, lat: CITY_COORDS[name]?.lat ?? 55.0302, lng: CITY_COORDS[name]?.lng ?? 82.9204 })) } }
@@ -333,7 +341,7 @@ export function createMockApiHandler(options = {}) {
       state.currentUserId = null; save(); return { status: 200, body: { ok: true } }
     }
 
-    // CLUBS & REVIEWS & RECOMMENDATIONS
+    // CLUBS & MAP & REVIEWS & RECOMMENDATIONS (единый источник цен)
     if (method === 'GET' && (path === '/api/clubs' || path === '/api/clubs/map')) { const clubs = filterClubs(p); return { status: 200, body: { clubs, total: clubs.length } } }
     const revM = path.match(/^\/api\/clubs\/(\d+)\/reviews$/)
     if (method === 'POST' && revM) {
@@ -343,7 +351,7 @@ export function createMockApiHandler(options = {}) {
       if (Number.isNaN(rating) || rating < 1 || rating > 5) return { status: 400, body: { statusMessage: 'Оценка должна быть от 1 до 5' } }
       if (text.length < 3) return { status: 400, body: { statusMessage: 'Отзыв должен содержать минимум 3 символа' } }
       const rev = { id: state.nextId++, userId: auth.user.id, authorName: auth.user.fullName, rating, text, createdAt: new Date().toISOString() }
-      club.reviews = [rev, ...(club.reviews || [])]; writeAudit('REVIEW_CREATE', `Club#${club.id}`, `Отзыв ${rating}★`, 'INFO', auth.user); save()
+      club.reviews = [rev, ...(club.reviews || [])]; writeAudit('REVIEW_CREATE', `Club#${club.id}`, `Отзыв ${rating}`, 'INFO', auth.user); save()
       return { status: 201, body: { review: { ...rev, user: { fullName: auth.user.fullName } }, club: decorateClub(club) } }
     }
     const clubM = path.match(/^\/api\/clubs\/(\d+)$/)
@@ -356,22 +364,55 @@ export function createMockApiHandler(options = {}) {
           const age = calcAge(child.birthDate)
           if (c.ageMin <= age && c.ageMax >= age) { score += 20; reasons.push('Подходит по возрасту') }
           if ((child.interestIds || []).includes(c.categoryId)) { score += 40; reasons.push('Совпадает с интересами') }
+          if ((child.wishlistIds || []).includes(c.id)) { score += 50; reasons.push('Выбрано ребёнком') }
         }
         if (c.firstFree) reasons.push('Первое занятие бесплатно')
-        if (!reasons.length) reasons.push(`Рейтинг ${c.rating} ★`)
+        if (!reasons.length) reasons.push(`Высокий рейтинг ${c.rating}`)
         return { ...c, matchScore: score, matchReasons: reasons, reason: reasons.join(' • ') }
       }).sort((a, b) => b.matchScore - a.matchScore)
       return { status: 200, body: { clubs, recommendations: clubs } }
     }
 
-    // CHILDREN & FAVORITES
-    if (method === 'GET' && path === '/api/children') { const auth = requireAuth(); if (auth.error) return auth.error; return { status: 200, body: { children: state.children.filter((c) => c.userId === auth.user.id).map(decorateChild) } } }
+    // CHILDREN + CHILD WISHLIST ("ХОЧУ СЮДА")
+    if (method === 'GET' && path === '/api/children') {
+      const auth = requireAuth(); if (auth.error) return auth.error
+      return { status: 200, body: { children: state.children.filter((c) => c.userId === auth.user.id).map(decorateChild) } }
+    }
     if (method === 'POST' && path === '/api/children') {
       const auth = requireAuth(); if (auth.error) return auth.error
       const name = String(body?.name || '').trim(); if (name.length < 2) return { status: 400, body: { statusMessage: 'Имя ребёнка должно быть от 2 символов' } }
-      const child = { id: state.nextId++, userId: auth.user.id, name, birthDate: String(body?.birthDate || '2017-01-01'), gender: body?.gender === 'FEMALE' ? 'FEMALE' : 'MALE', interestIds: Array.isArray(body?.interestIds) ? body.interestIds.map(Number) : [] }
+      const child = { id: state.nextId++, userId: auth.user.id, name, birthDate: String(body?.birthDate || '2017-01-01'), gender: body?.gender === 'FEMALE' ? 'FEMALE' : 'MALE', interestIds: Array.isArray(body?.interestIds) ? body.interestIds.map(Number) : [], wishlistIds: [] }
       state.children.push(child); writeAudit('CHILD_CREATE', `Child#${child.id}`, `Добавлен ребёнок ${name}`, 'INFO', auth.user); save()
       return { status: 201, body: { child: decorateChild(child) } }
+    }
+    const chWishToggle = path.match(/^\/api\/children\/(\d+)\/wishlist\/toggle$/)
+    if (method === 'POST' && chWishToggle) {
+      const auth = requireAuth(); if (auth.error) return auth.error
+      const child = state.children.find((c) => c.id === Number(chWishToggle[1]) && c.userId === auth.user.id)
+      if (!child) return { status: 404, body: { statusMessage: 'Профиль ребёнка не найден' } }
+      const clubId = Number(body?.clubId)
+      const club = state.clubs.find((cl) => cl.id === clubId)
+      if (!club) return { status: 404, body: { statusMessage: 'Кружок не найден' } }
+      child.wishlistIds = Array.isArray(child.wishlistIds) ? child.wishlistIds : []
+      const idx = child.wishlistIds.indexOf(clubId)
+      let savedInWishlist = false
+      if (idx >= 0) {
+        child.wishlistIds.splice(idx, 1)
+      } else {
+        child.wishlistIds.push(clubId)
+        savedInWishlist = true
+        state.notifications.unshift({
+          id: state.nextId++,
+          userId: auth.user.id,
+          title: `Выбор ребёнка: ${child.name}`,
+          message: `${child.name} отметил(а) понравившийся кружок «${club.title}».`,
+          isRead: false,
+          createdAt: new Date().toISOString()
+        })
+      }
+      writeAudit('CHILD_WISHLIST', `Child#${child.id}`, `${child.name}: ${savedInWishlist ? 'добавлен' : 'убран'} кружок #${clubId}`, 'INFO', auth.user)
+      save()
+      return { status: 200, body: { saved: savedInWishlist, wishlistIds: child.wishlistIds, child: decorateChild(child) } }
     }
     const chM = path.match(/^\/api\/children\/(\d+)$/)
     if (chM) {
@@ -385,6 +426,8 @@ export function createMockApiHandler(options = {}) {
       }
       if (method === 'DELETE') { const r = state.children.splice(idx, 1)[0]; writeAudit('CHILD_DELETE', `Child#${r.id}`, `Удалён ребёнок ${r.name}`, 'WARN', auth.user); save(); return { status: 200, body: { ok: true } } }
     }
+
+    // FAVORITES
     if (method === 'GET' && path === '/api/favorites') {
       const auth = requireAuth(); if (auth.error) return auth.error
       const ids = auth.user.favoriteIds || []; return { status: 200, body: { clubs: state.clubs.filter((c) => ids.includes(c.id)).map((c) => decorateClub(c)), favoriteIds: ids } }
@@ -397,10 +440,16 @@ export function createMockApiHandler(options = {}) {
       save(); return { status: 200, body: { isFavorite: isFav, favoriteIds: auth.user.favoriteIds } }
     }
 
-    // ENROLLMENTS & NOTIFICATIONS
+    // ENROLLMENTS & NOTIFICATIONS (педагог видит заявки только по СВОИМ кружкам)
     if (method === 'GET' && path === '/api/enrollments') {
       const auth = requireAuth(); if (auth.error) return auth.error
-      const rows = (auth.user.role === 'ORGANIZER' || auth.user.role === 'ADMIN') ? state.enrollments : state.enrollments.filter((e) => e.userId === auth.user.id)
+      let rows = state.enrollments
+      if (auth.user.role === 'PARENT') {
+        rows = state.enrollments.filter((e) => e.userId === auth.user.id)
+      } else if (auth.user.role === 'ORGANIZER') {
+        const myClubIds = new Set(state.clubs.filter((c) => c.organizerId === auth.user.id).map((c) => c.id))
+        rows = state.enrollments.filter((e) => myClubIds.has(e.clubId))
+      }
       const enrollments = rows.map((e) => {
         const club = state.clubs.find((c) => c.id === e.clubId) || state.clubs[0]
         const group = (club?.groups || []).find((g) => g.id === e.groupId) || club?.groups?.[0]
@@ -414,7 +463,7 @@ export function createMockApiHandler(options = {}) {
     if (method === 'POST' && path === '/api/enrollments') {
       const auth = requireAuth(); if (auth.error) return auth.error
       let childId = body?.childId ? Number(body.childId) : null
-      if (!childId && body?.newChild?.name) { const k = { id: state.nextId++, userId: auth.user.id, name: String(body.newChild.name), birthDate: String(body.newChild.birthDate || '2017-01-01'), gender: body.newChild.gender === 'FEMALE' ? 'FEMALE' : 'MALE', interestIds: [] }; state.children.push(k); childId = k.id }
+      if (!childId && body?.newChild?.name) { const k = { id: state.nextId++, userId: auth.user.id, name: String(body.newChild.name), birthDate: String(body.newChild.birthDate || '2017-01-01'), gender: body.newChild.gender === 'FEMALE' ? 'FEMALE' : 'MALE', interestIds: [], wishlistIds: [] }; state.children.push(k); childId = k.id }
       const gId = Number(body?.groupId)
       const club = state.clubs.find((c) => (c.groups || []).some((g) => g.id === gId)) || state.clubs.find((c) => c.id === Number(body?.clubId))
       if (!club) return { status: 404, body: { statusMessage: 'Группа не найдена' } }
@@ -447,13 +496,17 @@ export function createMockApiHandler(options = {}) {
     const nM = path.match(/^\/api\/notifications\/(\d+)\/read$/)
     if (method === 'PATCH' && nM) { const n = state.notifications.find((x) => x.id === Number(nM[1])); if (n) { n.isRead = true; save() } return { status: 200, body: { ok: true } } }
 
-    // ORGANIZER CRUD
-    if (method === 'GET' && path === '/api/organizer/clubs') { const auth = requireRole(['ORGANIZER', 'ADMIN']); if (auth.error) return auth.error; return { status: 200, body: { clubs: state.clubs.map((c) => decorateClub(c)) } } }
+    // ORGANIZER CRUD (педагог видит и редактирует только СВОИ кружки; ADMIN — все)
+    if (method === 'GET' && path === '/api/organizer/clubs') {
+      const auth = requireRole(['ORGANIZER', 'ADMIN']); if (auth.error) return auth.error
+      const owned = auth.user.role === 'ADMIN' ? state.clubs : state.clubs.filter((c) => c.organizerId === auth.user.id)
+      return { status: 200, body: { clubs: owned.map((c) => decorateClub(c)) } }
+    }
     if (method === 'POST' && path === '/api/organizer/clubs') {
       const auth = requireRole(['ORGANIZER', 'ADMIN']); if (auth.error) return auth.error
       const err = validateClubInput(body, false); if (err) return { status: 400, body: { statusMessage: err } }
       const city = String(body?.city || 'Новосибирск'), bc = CITY_COORDS[city] || CITY_COORDS['Новосибирск']
-      const club = { id: state.nextId++, title: String(body.title).trim(), tag: String(body.title).trim().split(' ')[0], categoryId: Number(body?.categoryId || 202), city, venueName: String(body?.venueName || 'Учебный центр'), address: String(body?.address || `${city}, центр`), lat: body?.lat ?? bc.lat, lng: body?.lng ?? bc.lng, phone: '+7 (383) 200-00-00', email: auth.user.email, ageMin: Number(body?.ageMin ?? 7), ageMax: Number(body?.ageMax ?? 15), genderAllowed: body?.genderAllowed || 'ANY', isFree: Boolean(body?.isFree), firstFree: Boolean(body?.firstFree), priceAmount: Number(body?.priceAmount ?? 0), priceUnit: String(body?.priceUnit || 'месяц'), enrollmentOpen: body?.enrollmentOpen !== false, imagePath: 'images/clubs/creativity-palace.svg', description: String(body?.description || ''), programs: [], groups: [{ id: state.nextId++, title: 'Основная группа', coachName: String(body?.coachName || auth.user.fullName), capacity: Number(body?.capacity ?? 20), enrolledCount: 0, duration: '9 мес.', schedules: [{ id: state.nextId++, daysOfWeek: Array.isArray(body?.daysOfWeek) ? body.daysOfWeek : ['Пн', 'Ср'], startTime: String(body?.startTime || '17:00'), endTime: String(body?.endTime || '18:30') }] }], reviews: [] }
+      const club = { id: state.nextId++, organizerId: auth.user.id, title: String(body.title).trim(), tag: String(body.title).trim().split(' ')[0], categoryId: Number(body?.categoryId || 202), city, venueName: String(body?.venueName || 'Учебный центр'), address: String(body?.address || `${city}, центр`), lat: body?.lat ?? bc.lat, lng: body?.lng ?? bc.lng, phone: '+7 (383) 200-00-00', email: auth.user.email, ageMin: Number(body?.ageMin ?? 7), ageMax: Number(body?.ageMax ?? 15), genderAllowed: body?.genderAllowed || 'ANY', isFree: Boolean(body?.isFree), firstFree: Boolean(body?.firstFree), priceAmount: Number(body?.priceAmount ?? 0), priceUnit: String(body?.priceUnit || 'месяц'), enrollmentOpen: body?.enrollmentOpen !== false, imagePath: 'images/clubs/creativity-palace.svg', description: String(body?.description || ''), programs: [], groups: [{ id: state.nextId++, title: 'Основная группа', coachName: String(body?.coachName || auth.user.fullName), capacity: Number(body?.capacity ?? 20), enrolledCount: 0, duration: '9 мес.', schedules: [{ id: state.nextId++, daysOfWeek: Array.isArray(body?.daysOfWeek) ? body.daysOfWeek : ['Пн', 'Ср'], startTime: String(body?.startTime || '17:00'), endTime: String(body?.endTime || '18:30') }] }], reviews: [] }
       state.clubs.unshift(club); writeAudit('CLUB_CREATE', `Club#${club.id}`, `Создан кружок «${club.title}»`, 'INFO', auth.user); save()
       return { status: 201, body: { club: decorateClub(club) } }
     }
@@ -461,6 +514,9 @@ export function createMockApiHandler(options = {}) {
     if (orgM) {
       const auth = requireRole(['ORGANIZER', 'ADMIN']); if (auth.error) return auth.error
       const idx = state.clubs.findIndex((c) => c.id === Number(orgM[1])); if (idx === -1) return { status: 404, body: { statusMessage: 'Кружок не найден' } }
+      if (auth.user.role === 'ORGANIZER' && state.clubs[idx].organizerId !== auth.user.id) {
+        return { status: 403, body: { statusMessage: 'Нельзя изменять чужой кружок' } }
+      }
       if (method === 'PATCH') {
         const err = validateClubInput(body, true); if (err) return { status: 400, body: { statusMessage: err } }
         const cur = state.clubs[idx]
@@ -549,19 +605,22 @@ export function createMockApiHandler(options = {}) {
 
     if (method === 'GET' && path === '/api/admin/reports') {
       const auth = requireRole(['ADMIN', 'ORGANIZER']); if (auth.error) return auth.error
+      const scopedClubs = auth.user.role === 'ADMIN' ? state.clubs : state.clubs.filter((c) => c.organizerId === auth.user.id)
+      const scopedIds = new Set(scopedClubs.map((c) => c.id))
+      const scopedEnr = auth.user.role === 'ADMIN' ? state.enrollments : state.enrollments.filter((e) => scopedIds.has(e.clubId))
       let totalCapacity = 0, totalEnrolled = 0
-      const clubsReport = state.clubs.map((c) => decorateClub(c)).map((c) => {
+      const clubsReport = scopedClubs.map((c) => decorateClub(c)).map((c) => {
         const cap = (c.groups || []).reduce((s, g) => s + Number(g.capacity || 0), 0)
         const enr = (c.groups || []).reduce((s, g) => s + Number(g.enrolledCount || 0), 0)
         totalCapacity += cap; totalEnrolled += enr
-        return { id: c.id, title: c.title, city: c.city, category: c.category?.name || '—', price: c.isFree ? 'Бесплатно' : `${c.priceAmount} ₽`, capacity: cap, enrolledCount: enr, fillPercent: cap ? Math.round((enr / cap) * 100) : 0, rating: c.rating, enrollmentsCount: state.enrollments.filter((e) => e.clubId === c.id).length }
+        return { id: c.id, title: c.title, city: c.city, category: c.category?.name || '—', price: c.isFree ? 'Бесплатно' : `${c.priceAmount} ₽`, capacity: cap, enrolledCount: enr, fillPercent: cap ? Math.round((enr / cap) * 100) : 0, rating: c.rating, enrollmentsCount: scopedEnr.filter((e) => e.clubId === c.id).length }
       })
-      const enrollmentsReport = state.enrollments.map((e) => {
+      const enrollmentsReport = scopedEnr.map((e) => {
         const club = state.clubs.find((c) => c.id === e.clubId), grp = (club?.groups || []).find((g) => g.id === e.groupId)
         const ch = state.children.find((x) => x.id === e.childId), par = state.users.find((x) => x.id === e.userId)
         return { id: e.id, createdAt: e.createdAt, childName: ch?.name || '—', parentName: par?.fullName || '—', parentPhone: e.parentPhone || par?.phone || '—', clubTitle: club?.title || '—', groupTitle: grp?.title || '—', status: e.status, comment: e.comment || '' }
       })
-      return { status: 200, body: { summary: { generatedAt: new Date().toISOString(), totalUsers: state.users.length, totalClubs: state.clubs.length, totalChildren: state.children.length, totalEnrollments: state.enrollments.length, pendingEnrollments: state.enrollments.filter((e) => e.status === 'PENDING').length, approvedEnrollments: state.enrollments.filter((e) => e.status === 'APPROVED').length, rejectedEnrollments: state.enrollments.filter((e) => e.status === 'REJECTED').length, totalCapacity, totalEnrolled, avgFillPercent: totalCapacity ? Math.round((totalEnrolled / totalCapacity) * 100) : 0 }, clubsReport, enrollmentsReport } }
+      return { status: 200, body: { summary: { generatedAt: new Date().toISOString(), totalUsers: state.users.length, totalClubs: scopedClubs.length, totalChildren: state.children.length, totalEnrollments: scopedEnr.length, pendingEnrollments: scopedEnr.filter((e) => e.status === 'PENDING').length, approvedEnrollments: scopedEnr.filter((e) => e.status === 'APPROVED').length, rejectedEnrollments: scopedEnr.filter((e) => e.status === 'REJECTED').length, totalCapacity, totalEnrolled, avgFillPercent: totalCapacity ? Math.round((totalEnrolled / totalCapacity) * 100) : 0 }, clubsReport, enrollmentsReport } }
     }
 
     if (method === 'GET' && path === '/api/admin/backup') {

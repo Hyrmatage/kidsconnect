@@ -5,6 +5,7 @@
       <NuxtPage />
     </main>
   </div>
+  <MobileBottomNav />
 </template>
 
 <script setup lang="ts">

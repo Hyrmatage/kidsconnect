@@ -3,7 +3,7 @@
     <div class="top-controls">
       <div class="controls-left">
         <div class="search-wrap">
-          <span class="search-ico">🔍</span>
+          <span class="search-ico"><AppIcon name="search" :size="15" /></span>
           <input
             v-model="q"
             type="search"
@@ -32,7 +32,7 @@
           :disabled="location.detecting"
           @click="toggleNearby"
         >
-          {{ location.detecting ? 'Определяем...' : sortByDistance ? '🎯 Сначала ближайшие ✓' : '🎯 Рядом со мной' }}
+          {{ location.detecting ? 'Определяем...' : sortByDistance ? '<AppIcon name="target" :size="15" /> Сначала ближайшие ✓' : '<AppIcon name="target" :size="15" /> Рядом со мной' }}
         </button>
       </div>
 
@@ -41,7 +41,7 @@
           Фильтры {{ activeFilterCount ? `(${activeFilterCount})` : '' }}
         </button>
         <NuxtLink to="/map" class="kc-btn kc-btn-secondary">
-          На карте 📍
+          На карте <AppIcon name="map-pin" :size="15" />
         </NuxtLink>
       </div>
     </div>

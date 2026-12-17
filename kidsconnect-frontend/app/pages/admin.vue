@@ -6,8 +6,8 @@ const user = ref<any>(null)
 const notice = ref('')
 const errorMsg = ref('')
 
-const loginEmail = ref('admin@kidsconnect.ru')
-const loginPassword = ref('123456')
+const loginEmail = ref('')
+const loginPassword = ref('')
 
 const reports = ref<any>(null)
 const users = ref<any[]>([])
@@ -191,7 +191,7 @@ onMounted(loadMe)
 
     <div v-if="!user || (user.role !== 'ADMIN' && user.role !== 'ORGANIZER')" class="card login-box">
       <h2>Вход в панель администратора</h2>
-      <p class="sub">Тестовый администратор: <b>admin@kidsconnect.ru</b> / <b>123456</b> (для выгрузки отчётов также доступен педагог <b>coach@kidsconnect.ru</b>)</p>
+      <p class="sub">Для доступа к управлению и отчётам войдите под учётной записью администратора или педагога.</p>
       <div class="row">
         <input v-model="loginEmail" type="email" placeholder="Email" />
         <input v-model="loginPassword" type="password" placeholder="Пароль" />
@@ -237,7 +237,7 @@ onMounted(loadMe)
           <tbody>
             <tr v-for="c in reports.clubsReport" :key="c.id">
               <td>{{ c.id }}</td><td>{{ c.title }}</td><td>{{ c.city }}</td><td>{{ c.category }}</td>
-              <td>{{ c.price }}</td><td>{{ c.enrolledCount }}/{{ c.capacity }}</td><td>{{ c.fillPercent }}%</td><td>{{ c.rating }} ★</td>
+              <td>{{ c.price }}</td><td>{{ c.enrolledCount }}/{{ c.capacity }}</td><td>{{ c.fillPercent }}%</td><td>{{ c.rating }} <AppIcon name="star" :size="15" :filled="true" /></td>
             </tr>
           </tbody>
         </table>

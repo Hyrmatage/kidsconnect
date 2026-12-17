@@ -32,7 +32,7 @@
           :disabled="location.detecting"
           @click="locateMeOnMap"
         >
-          {{ location.detecting ? 'Определяем...' : '🎯 Моё местоположение' }}
+          {{ location.detecting ? 'Определяем...' : '<AppIcon name="target" :size="15" /> Моё местоположение' }}
         </button>
         <NuxtLink to="/" class="kc-btn kc-btn-secondary">Списком ☰</NuxtLink>
       </div>
@@ -75,8 +75,8 @@
                 • 📏 {{ m.distanceKm }} км
               </span>
             </div>
-            <div class="mini-meta">📍 {{ m.venueName }} — {{ m.address }}</div>
-            <div v-if="m.avgRating" class="mini-rating">★ {{ m.avgRating }}</div>
+            <div class="mini-meta"><AppIcon name="map-pin" :size="15" /> {{ m.venueName }} — {{ m.address }}</div>
+            <div v-if="m.avgRating" class="mini-rating"><AppIcon name="star" :size="15" :filled="true" /> {{ m.avgRating }}</div>
           </button>
         </div>
       </aside>
@@ -100,7 +100,7 @@
             <button type="button" class="preview-close" @click="selected = null">✕</button>
           </div>
           <div class="preview-meta">
-            👤 {{ selected.ageMin }}–{{ selected.ageMax }} лет • 📍 {{ selected.venueName }}
+            <AppIcon name="user" :size="15" /> {{ selected.ageMin }}–{{ selected.ageMax }} лет • <AppIcon name="map-pin" :size="15" /> {{ selected.venueName }}
             <span v-if="selected.distanceKm !== null && selected.distanceKm !== undefined">
               • 📏 {{ selected.distanceKm }} км от вас
             </span>
