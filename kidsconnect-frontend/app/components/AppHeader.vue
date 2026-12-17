@@ -115,7 +115,7 @@
         </div>
 
         <template v-if="auth.isLoggedIn">
-          <NuxtLink to="/cabinet" class="kc-user-btn">{{ shortName }}</NuxtLink> <NuxtLink to="/admin" style="margin-left:8px;font-weight:600">Админ / Отчёты</NuxtLink>
+          <NuxtLink to="/cabinet" class="kc-user-btn">{{ shortName }}</NuxtLink>
           <button type="button" class="kc-icon-btn" @click="onLogout" title="Выйти">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -137,7 +137,8 @@
       <NuxtLink to="/" class="kc-mobile-link" @click="mobileMenu = false">Каталог кружков</NuxtLink>
       <NuxtLink to="/map" class="kc-mobile-link" @click="mobileMenu = false">Яндекс.Карта кружков</NuxtLink>
       <NuxtLink to="/recommendations" class="kc-mobile-link" @click="mobileMenu = false">Персональные рекомендации</NuxtLink>
-      <NuxtLink v-if="auth.isLoggedIn" to="/cabinet" class="kc-mobile-link" @click="mobileMenu = false">Личный кабинет</NuxtLink> <NuxtLink to="/admin" style="margin-left:8px;font-weight:600">Админ / Отчёты</NuxtLink>
+      <NuxtLink to="/admin" class="kc-mobile-link" @click="mobileMenu = false">Админ / Отчёты</NuxtLink>
+      <NuxtLink v-if="auth.isLoggedIn" to="/cabinet" class="kc-mobile-link" @click="mobileMenu = false">Личный кабинет</NuxtLink>
       <NuxtLink v-else to="/login" class="kc-mobile-link" @click="mobileMenu = false">Войти / Регистрация</NuxtLink>
     </div>
   </header>
